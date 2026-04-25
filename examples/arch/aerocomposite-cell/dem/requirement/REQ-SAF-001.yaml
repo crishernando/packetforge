@@ -1,0 +1,25 @@
+kind: Requirement
+id: REQ-SAF-001
+version: 0.1.0
+description: Emergency stop response time
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647040'
+  last_modified_at: '2026-04-25T07:00:25.647041'
+  parent_baseline: null
+traces_to: []
+standards:
+- standard_id: ISO-13849-1
+  clause: §4
+  intent: ''
+- standard_id: IEC-62061
+  clause: §5
+  intent: ''
+tags: []
+requirement_type: SAFETY
+statement: An e-stop must achieve a Cat-0 stop within 200 ms.
+rationale: ''
+priority: MEDIUM
+verifiable: true
+verification_method: ''

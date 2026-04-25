@@ -1,0 +1,25 @@
+kind: Requirement
+id: REQ-SEC-001
+version: 0.1.0
+description: Control zone target SL
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647063'
+  last_modified_at: '2026-04-25T07:00:25.647063'
+  parent_baseline: null
+traces_to: []
+standards:
+- standard_id: IEC-62443-3-2
+  clause: §4
+  intent: ''
+- standard_id: IEC-62443-3-3
+  clause: FR1..FR7
+  intent: ''
+tags: []
+requirement_type: SECURITY
+statement: Control zone shall achieve SL-T 2 per IEC 62443-3-3.
+rationale: ''
+priority: MEDIUM
+verifiable: true
+verification_method: ''

@@ -1,0 +1,19 @@
+kind: Signal
+id: SIG-LC-BREACH
+version: 0.1.0
+description: Light curtain breach
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647219'
+  last_modified_at: '2026-04-25T07:00:25.647220'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+signal_type: DI
+engineering_unit: bool
+range_min: null
+range_max: null
+deadband: null
+uns_path: cell/safety/light_curtain

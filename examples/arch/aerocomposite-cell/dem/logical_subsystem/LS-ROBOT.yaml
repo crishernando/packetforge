@@ -1,0 +1,16 @@
+kind: LogicalSubsystem
+id: LS-ROBOT
+version: 0.1.0
+description: Robot loader/unloader
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.646847'
+  last_modified_at: '2026-04-25T07:00:25.646847'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+isa95_type: WORK_UNIT
+parent_id: LS-CELL
+children_ids: []

@@ -1,0 +1,20 @@
+kind: AcceptanceCriteria
+id: AC-CDR
+version: 0.1.0
+description: CDR acceptance criteria
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.648055'
+  last_modified_at: '2026-04-25T07:00:25.648056'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+milestone: CDR
+gate_requirements:
+- REQ-FUN-001
+- REQ-SAF-001
+- REQ-SEC-001
+witness_required: true
+open_waivers_allowed: true

@@ -1,0 +1,21 @@
+kind: Interface
+id: IF-PLC-SAFETYPLC
+version: 0.1.0
+description: Control ↔ safety
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647615'
+  last_modified_at: '2026-04-25T07:00:25.647616'
+  parent_baseline: null
+traces_to: []
+standards:
+- standard_id: IEC-29148
+  clause: §9.7
+  intent: ''
+tags: []
+interface_type: DATA
+source_id: DN-PLC-CONTROL
+target_id: DN-PLC-SAFETY
+protocol: PROFIsafe
+payload: ''

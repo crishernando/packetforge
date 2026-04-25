@@ -1,0 +1,19 @@
+kind: Signal
+id: SIG-ESTOP
+version: 0.1.0
+description: E-stop chain
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647209'
+  last_modified_at: '2026-04-25T07:00:25.647210'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+signal_type: DI
+engineering_unit: bool
+range_min: null
+range_max: null
+deadband: null
+uns_path: cell/safety/estop

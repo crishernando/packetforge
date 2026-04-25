@@ -61,6 +61,14 @@ auth-oidc = [
 auth-mtls = [
     "cryptography>=42.0",
 ]
+arch = [
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "jinja2>=3.1",
+    "rdflib>=7.0",
+    "pyshacl>=0.25",
+    "networkx>=3.2",
+]
 dev = [
     "pytest>=8.0",
     "pytest-asyncio>=0.23",
@@ -81,7 +89,7 @@ dev = [
     "opentelemetry-sdk>=1.24",
 ]
 all = [
-    "packetforge[gateway,provider,litellm,retrieval-haystack,retrieval-llamaindex,observability,auth-oidc,auth-mtls,dev]",
+    "packetforge[gateway,provider,litellm,retrieval-haystack,retrieval-llamaindex,observability,auth-oidc,auth-mtls,arch,dev]",
 ]
 
 [project.scripts]
@@ -95,10 +103,11 @@ Issues = "https://example.com/packetforge/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["packetforge*"]
+include = ["packetforge*", "packetforge_arch*"]
 
 [tool.setuptools.package-data]
 packetforge = ["py.typed"]
+packetforge_arch = ["py.typed", "templates/*.j2", "shacl/*.ttl"]
 
 [tool.ruff]
 line-length = 100

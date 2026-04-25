@@ -1,0 +1,15 @@
+kind: RiskControl
+id: RC-LASER-ENCLOSURE
+version: 0.1.0
+description: Class-1 enclosure for laser scanner
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647829'
+  last_modified_at: '2026-04-25T07:00:25.647830'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+hazard_id: HAZ-LASER
+control_type: DESIGN

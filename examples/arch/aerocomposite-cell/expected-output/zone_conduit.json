@@ -1,0 +1,48 @@
+{
+  "zones": [
+    {
+      "id": "NZ-CTRL",
+      "purdue": "L2_SUPERVISE",
+      "sl_t": "SL2",
+      "type": "control"
+    },
+    {
+      "id": "NZ-DMZ",
+      "purdue": "L3_MES",
+      "sl_t": "SL2",
+      "type": "dmz"
+    },
+    {
+      "id": "NZ-ENT",
+      "purdue": "L4_ENTERPRISE",
+      "sl_t": "SL2",
+      "type": "enterprise"
+    },
+    {
+      "id": "NZ-SAFE",
+      "purdue": "L1_SENSE_MANIPULATE",
+      "sl_t": "SL3",
+      "type": "safety"
+    }
+  ],
+  "conduits": [
+    {
+      "id": "NBC-CTRL-SAFE",
+      "from": "NZ-CTRL",
+      "to": "NZ-SAFE",
+      "control": "airgap"
+    },
+    {
+      "id": "NBC-DMZ-CTRL",
+      "from": "NZ-DMZ",
+      "to": "NZ-CTRL",
+      "control": "firewall"
+    },
+    {
+      "id": "NBC-ENT-DMZ",
+      "from": "NZ-ENT",
+      "to": "NZ-DMZ",
+      "control": "firewall"
+    }
+  ]
+}

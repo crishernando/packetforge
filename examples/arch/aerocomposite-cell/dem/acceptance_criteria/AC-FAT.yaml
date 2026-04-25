@@ -1,0 +1,23 @@
+kind: AcceptanceCriteria
+id: AC-FAT
+version: 0.1.0
+description: FAT acceptance criteria
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.648061'
+  last_modified_at: '2026-04-25T07:00:25.648062'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+milestone: FAT
+gate_requirements:
+- REQ-FUN-001
+- REQ-FUN-002
+- REQ-PER-001
+- REQ-INT-001
+- REQ-SAF-001
+- REQ-SAF-002
+witness_required: true
+open_waivers_allowed: false

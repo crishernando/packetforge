@@ -1,0 +1,49 @@
+{
+  "id": "SM-ATL-PHASE",
+  "initial": "IDLE",
+  "states": {
+    "IDLE": {
+      "on": {
+        "START": [
+          {
+            "target": "RUN"
+          }
+        ]
+      }
+    },
+    "RUN": {
+      "on": {
+        "DONE": [
+          {
+            "target": "COMPLETE"
+          }
+        ],
+        "HOLD": [
+          {
+            "target": "HOLD"
+          }
+        ],
+        "ABORT": [
+          {
+            "target": "ABORT"
+          }
+        ]
+      }
+    },
+    "COMPLETE": {
+      "on": {}
+    },
+    "HOLD": {
+      "on": {
+        "RESUME": [
+          {
+            "target": "RUN"
+          }
+        ]
+      }
+    },
+    "ABORT": {
+      "on": {}
+    }
+  }
+}

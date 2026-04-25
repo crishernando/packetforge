@@ -1,0 +1,21 @@
+kind: PhysicalElement
+id: PHY-SCAN-01
+version: 0.1.0
+description: Laser scanner inspection
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647149'
+  last_modified_at: '2026-04-25T07:00:25.647150'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+manufacturer: ScanCo
+model: LZ-700
+serial: SN-2022
+location: Cell A3
+rami4:
+  layer: ASSET
+  life_cycle: INSTANCE_USAGE
+  hierarchy: STATION

@@ -1,0 +1,16 @@
+kind: ConfigurationItem
+id: CI-PLC-MAIN
+version: 0.1.0
+description: Cell main PLC program baseline
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.648179'
+  last_modified_at: '2026-04-25T07:00:25.648179'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+ci_type: SOFTWARE
+baseline: B1
+revision: 0.1.0

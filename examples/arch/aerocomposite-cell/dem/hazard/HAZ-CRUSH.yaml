@@ -1,0 +1,25 @@
+kind: Hazard
+id: HAZ-CRUSH
+version: 0.1.0
+description: Crush hazard during robot motion
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647782'
+  last_modified_at: '2026-04-25T07:00:25.647783'
+  parent_baseline: null
+traces_to: []
+standards:
+- standard_id: ANSI-B11
+  clause: §5
+  intent: ''
+- standard_id: IEC-60812
+  clause: §5
+  intent: ''
+tags: []
+severity: S2
+frequency: F2
+exposure: E2
+avoidance: A1
+initial_risk: High
+residual_risk: Low

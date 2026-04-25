@@ -1,0 +1,20 @@
+kind: TestCase
+id: TC-INT-001
+version: 0.1.0
+description: Test case for REQ-INT-001
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647995'
+  last_modified_at: '2026-04-25T07:00:25.647996'
+  parent_baseline: null
+traces_to: []
+standards:
+- standard_id: IEEE-829
+  clause: '*'
+  intent: ''
+tags: []
+requirement_ids:
+- REQ-INT-001
+procedure_id: null
+expected_outcome: OPC UA server reachable, all variables published

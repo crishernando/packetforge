@@ -1,0 +1,15 @@
+kind: RiskControl
+id: RC-LIGHT-CURTAIN
+version: 0.1.0
+description: Light curtain Type-4 in front of robot envelope
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647817'
+  last_modified_at: '2026-04-25T07:00:25.647818'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+hazard_id: HAZ-CRUSH
+control_type: GUARD

@@ -1,0 +1,19 @@
+kind: Hazard
+id: HAZ-PINCH
+version: 0.1.0
+description: Finger pinch at tooling handoff
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647800'
+  last_modified_at: '2026-04-25T07:00:25.647801'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+severity: S1
+frequency: F2
+exposure: E2
+avoidance: A2
+initial_risk: Low
+residual_risk: VeryLow

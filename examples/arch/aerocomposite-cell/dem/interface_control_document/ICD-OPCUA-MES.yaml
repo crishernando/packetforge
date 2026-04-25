@@ -1,0 +1,22 @@
+kind: InterfaceControlDocument
+id: ICD-OPCUA-MES
+version: 0.1.0
+description: Interface Control Document for IF-OPCUA-MES
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647653'
+  last_modified_at: '2026-04-25T07:00:25.647653'
+  parent_baseline: null
+traces_to: []
+standards:
+- standard_id: IEC-29148
+  clause: §9.7
+  intent: ''
+tags: []
+interface_id: IF-OPCUA-MES
+sections:
+- Purpose
+- Physical layer
+- Protocol
+- Failure modes

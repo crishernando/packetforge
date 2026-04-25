@@ -1,0 +1,30 @@
+# Scripts that predate the cross-platform parity rule (ADR-0027).
+# These were authored before packetforge-arch landed and are tracked separately.
+# New scripts MUST have both .sh and .ps1 siblings — do NOT add to this list.
+_common.sh
+setup_venv.sh
+setup_npm.sh
+setup_hooks.sh
+setup.sh
+lint_python.sh
+lint_openapi.sh
+lint.sh
+format.sh
+test_unit.sh
+test_contract.sh
+test_provider.sh
+test_integration.sh
+test_regression.sh
+test_all.sh
+test_watch.sh
+coverage.sh
+docs.sh
+package.sh
+generate_schemas.sh
+run_gateway.sh
+run_mock.sh
+run_docs.sh
+compose_up.sh
+compose_down.sh
+validate_yaml.sh
+ci_local.sh

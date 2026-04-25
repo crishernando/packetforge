@@ -1,0 +1,30 @@
+# ICD — `{{ interface.id }}`
+
+| Field | Value |
+| --- | --- |
+| Source | `{{ interface.source_id }}` |
+| Target | `{{ interface.target_id }}` |
+| Type | {{ interface.interface_type.value }} |
+| Protocol | {{ interface.protocol or "(unspecified)" }} |
+| Description | {{ interface.description }} |
+
+## Payload
+
+{{ interface.payload or "_(payload not specified)_" }}
+
+## Linked InterfaceControlDocument elements
+
+{% if icd_ids -%}
+{% for i in icd_ids %}- `{{ i }}`
+{% endfor %}
+{%- else -%}
+_(no InterfaceControlDocument linked yet)_
+{%- endif %}
+
+## Standards
+
+{% for s in interface.standards -%}
+- {{ s.standard_id }} {{ s.clause }} — {{ s.intent }}
+{% else -%}
+- _(no standards declared)_
+{% endfor %}

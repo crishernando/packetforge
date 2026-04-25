@@ -1,0 +1,16 @@
+kind: SoftwareComponent
+id: SW-PLC-MAIN
+version: 0.1.0
+description: Cell main controller
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647258'
+  last_modified_at: '2026-04-25T07:00:25.647258'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+component_type: PLC_PROGRAM
+language: IEC 61131-3 ST
+repository: git@example.com:plc-main.git

@@ -1,0 +1,58 @@
+kind: StateMachineModel
+id: SM-CELL-MODE
+version: 0.1.0
+description: Cell operating mode (PackML-style)
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647316'
+  last_modified_at: '2026-04-25T07:00:25.647317'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+states:
+- IDLE
+- STARTING
+- RUNNING
+- HOLDING
+- STOPPING
+- STOPPED
+- ABORTED
+initial_state: IDLE
+transitions:
+- source: IDLE
+  target: STARTING
+  event: START
+  guard: ''
+  action: ''
+- source: STARTING
+  target: RUNNING
+  event: STARTED
+  guard: ''
+  action: ''
+- source: RUNNING
+  target: HOLDING
+  event: HOLD
+  guard: ''
+  action: ''
+- source: HOLDING
+  target: RUNNING
+  event: UNHOLD
+  guard: ''
+  action: ''
+- source: RUNNING
+  target: STOPPING
+  event: STOP
+  guard: ''
+  action: ''
+- source: STOPPING
+  target: STOPPED
+  event: STOPPED
+  guard: ''
+  action: ''
+- source: RUNNING
+  target: ABORTED
+  event: ABORT
+  guard: estop
+  action: ''

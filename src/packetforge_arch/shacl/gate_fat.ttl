@@ -1,0 +1,11 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dem: <urn:packetforge:dem#> .
+
+# FAT: every TestCase must have at least one VerificationEvent referencing it.
+dem:FAT_TestCaseExecuted a sh:NodeShape ;
+    sh:targetClass dem:TestCase ;
+    sh:property [
+        sh:path dem:has_event ;
+        sh:minCount 1 ;
+        sh:message "FAT-TC-001 (IEEE 829): each TestCase must have a VerificationEvent" ;
+    ] .

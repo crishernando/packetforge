@@ -1,0 +1,15 @@
+kind: Stakeholder
+id: STK-OPS
+version: 0.1.0
+description: Runs the cell day-to-day
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.646781'
+  last_modified_at: '2026-04-25T07:00:25.646786'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+role: Production operator
+organization: Customer ops

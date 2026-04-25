@@ -1,0 +1,17 @@
+kind: NetworkBoundaryControl
+id: NBC-DMZ-CTRL
+version: 0.1.0
+description: Inspection firewall + IDPS
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647409'
+  last_modified_at: '2026-04-25T07:00:25.647409'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+control_type: firewall
+from_zone: NZ-DMZ
+to_zone: NZ-CTRL
+rules: []

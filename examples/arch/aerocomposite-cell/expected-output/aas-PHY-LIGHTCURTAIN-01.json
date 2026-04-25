@@ -1,0 +1,58 @@
+{
+  "id": "urn:packetforge:aas:PHY-LIGHTCURTAIN-01",
+  "idShort": "AAS_PHY-LIGHTCURTAIN-01",
+  "kind": "Instance",
+  "modelType": "Submodel",
+  "submodelElements": [
+    {
+      "idShort": "Nameplate",
+      "modelType": "SubmodelElementCollection",
+      "value": [
+        {
+          "idShort": "ManufacturerName",
+          "value": "SafeLight"
+        },
+        {
+          "idShort": "ManufacturerProductDesignation",
+          "value": "LC-220"
+        },
+        {
+          "idShort": "SerialNumber",
+          "value": "SN-3033"
+        }
+      ]
+    },
+    {
+      "idShort": "TechnicalData",
+      "modelType": "SubmodelElementCollection",
+      "value": [
+        {
+          "idShort": "Description",
+          "value": "Type-4 light curtain"
+        },
+        {
+          "idShort": "Location",
+          "value": "Cell perimeter"
+        }
+      ]
+    },
+    {
+      "idShort": "RAMI",
+      "modelType": "SubmodelElementCollection",
+      "value": [
+        {
+          "idShort": "Layer",
+          "value": "ASSET"
+        },
+        {
+          "idShort": "LifeCycle",
+          "value": "INSTANCE_USAGE"
+        },
+        {
+          "idShort": "Hierarchy",
+          "value": "STATION"
+        }
+      ]
+    }
+  ]
+}

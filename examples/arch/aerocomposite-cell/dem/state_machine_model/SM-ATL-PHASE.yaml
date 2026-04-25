@@ -1,0 +1,49 @@
+kind: StateMachineModel
+id: SM-ATL-PHASE
+version: 0.1.0
+description: ATL ISA-88 phase state machine
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647335'
+  last_modified_at: '2026-04-25T07:00:25.647336'
+  parent_baseline: null
+traces_to: []
+standards:
+- standard_id: IEC-61512-1
+  clause: §5.4
+  intent: ISA-88 phase SM
+tags: []
+states:
+- IDLE
+- RUN
+- COMPLETE
+- HOLD
+- ABORT
+initial_state: IDLE
+transitions:
+- source: IDLE
+  target: RUN
+  event: START
+  guard: ''
+  action: ''
+- source: RUN
+  target: COMPLETE
+  event: DONE
+  guard: ''
+  action: ''
+- source: RUN
+  target: HOLD
+  event: HOLD
+  guard: ''
+  action: ''
+- source: HOLD
+  target: RUN
+  event: RESUME
+  guard: ''
+  action: ''
+- source: RUN
+  target: ABORT
+  event: ABORT
+  guard: ''
+  action: ''

@@ -1,0 +1,19 @@
+kind: NetworkZone
+id: NZ-SAFE
+version: 0.1.0
+description: Isolated safety bus
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647386'
+  last_modified_at: '2026-04-25T07:00:25.647387'
+  parent_baseline: null
+traces_to: []
+standards:
+- standard_id: IEC-62443-3-2
+  clause: §4
+  intent: ''
+tags: []
+purdue_level: L1_SENSE_MANIPULATE
+security_level: SL3
+zone_type: safety

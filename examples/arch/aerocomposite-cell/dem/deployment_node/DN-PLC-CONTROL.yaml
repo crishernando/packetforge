@@ -1,0 +1,17 @@
+kind: DeploymentNode
+id: DN-PLC-CONTROL
+version: 0.1.0
+description: Main control PLC
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647180'
+  last_modified_at: '2026-04-25T07:00:25.647181'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+network_address: 10.10.1.10
+operating_system: Vendor RTOS
+role: Control PLC
+safety_rated: false

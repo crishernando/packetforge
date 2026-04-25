@@ -1,0 +1,18 @@
+kind: VerificationEvent
+id: VE-SAF-002-FAT
+version: 0.1.0
+description: FAT result for TC-SAF-002
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.648124'
+  last_modified_at: '2026-04-25T07:00:25.648124'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+test_case_id: TC-SAF-002
+verdict: PASS
+executed_at: null
+witness: STK-SAFETY
+evidence: ''

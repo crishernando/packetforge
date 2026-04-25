@@ -149,3 +149,105 @@ jobs:
         with:
           name: dist
           path: dist/
+
+  # ----------------------------------------------------------------------------
+  # packetforge-arch (ISO 42010 architecture description extension)
+  # ----------------------------------------------------------------------------
+
+  validate-parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash ci/scripts/validate_parity.sh
+
+  lint-dem:
+    needs: setup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: bash ci/scripts/setup_venv.sh
+      - run: pip install -e ".[dev,arch]"
+      - run: bash ci/scripts/arch_validate.sh
+
+  test-arch:
+    needs: setup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: bash ci/scripts/setup_venv.sh
+      - run: pip install -e ".[dev,arch]"
+      - run: bash ci/scripts/test_arch.sh
+
+  arch-gate-cdr:
+    needs: lint-dem
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: bash ci/scripts/setup_venv.sh
+      - run: pip install -e ".[dev,arch]"
+      - run: bash ci/scripts/arch_gate.sh CDR
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate-cdr-report
+          path: |
+            gate-CDR-report.md
+            gate-CDR-junit.xml
+
+  arch-gate-fat:
+    needs: lint-dem
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: bash ci/scripts/setup_venv.sh
+      - run: pip install -e ".[dev,arch]"
+      - run: bash ci/scripts/arch_gate.sh FAT
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate-fat-report
+          path: |
+            gate-FAT-report.md
+            gate-FAT-junit.xml
+
+  arch-impact:
+    needs: lint-dem
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: bash ci/scripts/setup_venv.sh
+      - run: pip install -e ".[dev,arch]"
+      - run: bash ci/scripts/arch_impact.sh examples/arch/aerocomposite-cell/dem origin/dev || true
+
+  arch-generate-preview:
+    needs: lint-dem
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: bash ci/scripts/setup_venv.sh
+      - run: pip install -e ".[dev,arch]"
+      - run: bash ci/scripts/arch_generate.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arch-preview
+          path: build/arch-preview/

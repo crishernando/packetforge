@@ -1,0 +1,18 @@
+kind: VerificationEvent
+id: VE-FUN-003-FAT
+version: 0.1.0
+description: FAT result for TC-FUN-003
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.648134'
+  last_modified_at: '2026-04-25T07:00:25.648135'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+test_case_id: TC-FUN-003
+verdict: PASS
+executed_at: null
+witness: STK-OPS
+evidence: ''

@@ -1,0 +1,24 @@
+# Factory Acceptance Test (FAT) plan
+
+Conforms to IEEE 829.
+
+## Acceptance criteria (FAT)
+
+{% for ac in acceptance_criteria %}
+### `{{ ac.id }}`
+
+- **Witness required:** {{ "yes" if ac.witness_required else "no" }}
+- **Open waivers allowed:** {{ "yes" if ac.open_waivers_allowed else "no" }}
+- **Gate requirements:**
+{% for r in ac.gate_requirements -%}
+  - `{{ r }}`
+{% endfor %}
+{% endfor %}
+
+## Test cases
+
+| ID | Requirements | Expected outcome |
+| --- | --- | --- |
+{% for tc in test_cases -%}
+| `{{ tc.id }}` | {% for r in tc.requirement_ids %}`{{ r }}` {% endfor %} | {{ tc.expected_outcome }} |
+{% endfor %}

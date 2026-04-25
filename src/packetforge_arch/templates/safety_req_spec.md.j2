@@ -1,0 +1,11 @@
+# Safety Requirements Specification (SRS-Safety)
+
+Conforms to IEC 61508-2 / IEC 62061 / ISO 13849-1.
+
+## Safety functions
+
+| ID | Required SIL | Required PL | Achieved SIL | Achieved PL | Response (ms) |
+| --- | --- | --- | --- | --- | --- |
+{% for sf in safety_functions -%}
+| `{{ sf.id }}` | {{ sf.required_sil.value }} | {{ sf.required_pl.value }} | {{ sf.achieved_sil.value }} | {{ sf.achieved_pl.value }} | {{ sf.response_time_ms or "—" }} |
+{% endfor %}

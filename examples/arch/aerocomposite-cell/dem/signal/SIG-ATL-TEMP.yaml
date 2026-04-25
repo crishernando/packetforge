@@ -1,0 +1,19 @@
+kind: Signal
+id: SIG-ATL-TEMP
+version: 0.1.0
+description: ATL head temperature
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647225'
+  last_modified_at: '2026-04-25T07:00:25.647226'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+signal_type: AI
+engineering_unit: degC
+range_min: 0.0
+range_max: 120.0
+deadband: 0.5
+uns_path: cell/atl/temperature
