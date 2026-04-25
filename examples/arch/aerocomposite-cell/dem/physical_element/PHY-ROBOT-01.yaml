@@ -1,0 +1,24 @@
+kind: PhysicalElement
+id: PHY-ROBOT-01
+version: 0.1.0
+description: 6-DOF loader/unloader
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647127'
+  last_modified_at: '2026-04-25T07:00:25.647128'
+  parent_baseline: null
+traces_to: []
+standards:
+- standard_id: RAMI-4.0
+  clause: Asset
+  intent: ''
+tags: []
+manufacturer: ACME Robotics
+model: LR-180
+serial: SN-0001
+location: Cell A1
+rami4:
+  layer: ASSET
+  life_cycle: INSTANCE_USAGE
+  hierarchy: STATION

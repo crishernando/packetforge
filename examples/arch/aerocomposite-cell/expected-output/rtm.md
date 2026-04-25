@@ -1,0 +1,16 @@
+# Requirements Traceability Matrix
+
+| Requirement | Type | Test cases | Verification events | Verdict |
+| --- | --- | --- | --- | --- |
+| `REQ-CON-001` | CONSTRAINT | — | — | OPEN |
+| `REQ-ENV-001` | ENVIRONMENTAL | — | — | OPEN |
+| `REQ-FUN-001` | FUNCTIONAL | `TC-FUN-001` | VE-FUN-001-FAT(PASS) | PASS |
+| `REQ-FUN-002` | FUNCTIONAL | `TC-FUN-002` | VE-FUN-002-FAT(PASS) | PASS |
+| `REQ-FUN-003` | FUNCTIONAL | `TC-FUN-003` | VE-FUN-003-FAT(PASS) | PASS |
+| `REQ-FUN-004` | FUNCTIONAL | — | — | OPEN |
+| `REQ-INT-001` | INTERFACE | `TC-INT-001` | VE-INT-001-FAT(PASS) | PASS |
+| `REQ-PER-001` | PERFORMANCE | `TC-PER-001` | VE-PER-001-FAT(PASS) | PASS |
+| `REQ-SAF-001` | SAFETY | `TC-SAF-001` | VE-SAF-001-FAT(PASS) | PASS |
+| `REQ-SAF-002` | SAFETY | `TC-SAF-002` | VE-SAF-002-FAT(PASS) | PASS |
+| `REQ-SEC-001` | SECURITY | `TC-SEC-001` | VE-SEC-001-FAT(WAIVED) | PASS |
+| `REQ-SEC-002` | SECURITY | — | — | OPEN |

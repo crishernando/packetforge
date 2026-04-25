@@ -1,0 +1,15 @@
+# Site Acceptance Test (SAT) plan
+
+Conforms to IEEE 829. Run on-site after installation.
+
+## Acceptance criteria (SAT)
+
+{% for ac in acceptance_criteria %}
+### `{{ ac.id }}`
+
+- **Witness required:** {{ "yes" if ac.witness_required else "no" }}
+- **Gate requirements:**
+{% for r in ac.gate_requirements -%}
+  - `{{ r }}`
+{% endfor %}
+{% endfor %}

@@ -1,0 +1,15 @@
+kind: Stakeholder
+id: STK-MAINT
+version: 0.1.0
+description: Performs preventive and corrective maintenance
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.646812'
+  last_modified_at: '2026-04-25T07:00:25.646813'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+role: Maintenance technician
+organization: Customer maintenance

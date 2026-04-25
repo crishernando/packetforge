@@ -1,0 +1,9 @@
+# HMI specification
+
+Conforms to ANSI/ISA-101.01 (HMI Lifecycle).
+
+| Screen | Stakeholder | Linked element |
+| --- | --- | --- |
+{% for sc in screens -%}
+| {{ sc.title }} | {{ sc.stakeholder }} | `{{ sc.element_id }}` |
+{% endfor %}

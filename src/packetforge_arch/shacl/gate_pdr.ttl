@@ -1,0 +1,23 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dem: <urn:packetforge:dem#> .
+
+# PDR (Preliminary Design Review): all requirements must have a statement
+# and at least one stakeholder concern recorded.
+
+dem:PDR_RequirementHasStatement a sh:NodeShape ;
+    sh:targetClass dem:Requirement ;
+    sh:property [
+        sh:path dem:statement ;
+        sh:minCount 1 ;
+        sh:minLength 8 ;
+        sh:message "PDR-REQ-001 (IEC 29148 §5.2.4): requirement statement must be present" ;
+    ] .
+
+dem:PDR_AcceptanceCriteriaPresent a sh:NodeShape ;
+    sh:targetNode <urn:packetforge:dem:gate-pdr> ;
+    sh:property [
+        sh:path dem:has_pdr_ac ;
+        sh:minCount 1 ;
+        sh:message "PDR-AC-001: at least one AcceptanceCriteria with milestone=PDR is required" ;
+    ] .

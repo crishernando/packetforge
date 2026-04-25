@@ -1,0 +1,22 @@
+kind: Requirement
+id: REQ-FUN-003
+version: 0.1.0
+description: Inspection sensitivity
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647089'
+  last_modified_at: '2026-04-25T07:00:25.647089'
+  parent_baseline: null
+traces_to: []
+standards:
+- standard_id: AS9100D
+  clause: §8
+  intent: ''
+tags: []
+requirement_type: FUNCTIONAL
+statement: Inspection shall report dimensional defects ≥0.1 mm.
+rationale: ''
+priority: MEDIUM
+verifiable: true
+verification_method: ''

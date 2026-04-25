@@ -1,0 +1,18 @@
+kind: VerificationEvent
+id: VE-PER-001-FAT
+version: 0.1.0
+description: FAT result for TC-PER-001
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.648101'
+  last_modified_at: '2026-04-25T07:00:25.648101'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+test_case_id: TC-PER-001
+verdict: PASS
+executed_at: null
+witness: STK-OPS
+evidence: ''

@@ -1,0 +1,25 @@
+kind: Requirement
+id: REQ-INT-001
+version: 0.1.0
+description: OPC UA northbound interface
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.646980'
+  last_modified_at: '2026-04-25T07:00:25.646981'
+  parent_baseline: null
+traces_to: []
+standards:
+- standard_id: IEC-29148
+  clause: §9.7
+  intent: ''
+- standard_id: IEC-62264-2
+  clause: §5
+  intent: ''
+tags: []
+requirement_type: INTERFACE
+statement: The cell shall expose an OPC UA server with all process variables.
+rationale: ''
+priority: MEDIUM
+verifiable: true
+verification_method: ''

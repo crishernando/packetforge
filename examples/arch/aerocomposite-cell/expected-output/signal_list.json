@@ -1,0 +1,47 @@
+[
+  {
+    "id": "SIG-ATL-TEMP",
+    "type": "AI",
+    "unit": "degC",
+    "range_min": 0.0,
+    "range_max": 120.0,
+    "deadband": 0.5,
+    "uns_path": "cell/atl/temperature"
+  },
+  {
+    "id": "SIG-CYCLE-OK",
+    "type": "OPCUA_NODE",
+    "unit": "bool",
+    "range_min": null,
+    "range_max": null,
+    "deadband": null,
+    "uns_path": "cell/cycle/ok"
+  },
+  {
+    "id": "SIG-ESTOP",
+    "type": "DI",
+    "unit": "bool",
+    "range_min": null,
+    "range_max": null,
+    "deadband": null,
+    "uns_path": "cell/safety/estop"
+  },
+  {
+    "id": "SIG-LC-BREACH",
+    "type": "DI",
+    "unit": "bool",
+    "range_min": null,
+    "range_max": null,
+    "deadband": null,
+    "uns_path": "cell/safety/light_curtain"
+  },
+  {
+    "id": "SIG-ROBOT-AXIS-1",
+    "type": "PROFINET_TAG",
+    "unit": "deg",
+    "range_min": -180.0,
+    "range_max": 180.0,
+    "deadband": 0.1,
+    "uns_path": "cell/robot/axis1"
+  }
+]

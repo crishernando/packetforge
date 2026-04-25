@@ -1,0 +1,16 @@
+kind: CommunicationProtocol
+id: CP-PROFINET
+version: 0.1.0
+description: PROFINET RT in control zone
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647430'
+  last_modified_at: '2026-04-25T07:00:25.647431'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+protocol_type: PROFINET
+cipher_suite: n/a
+auth_mode: device-id

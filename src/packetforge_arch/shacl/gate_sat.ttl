@@ -1,0 +1,12 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dem: <urn:packetforge:dem#> .
+
+# SAT: in addition to FAT shapes, every VerificationEvent linked to SAT
+# acceptance criteria must have verdict=PASS or WAIVED.
+dem:SAT_VerdictAcceptable a sh:NodeShape ;
+    sh:targetClass dem:VerificationEvent ;
+    sh:property [
+        sh:path dem:verdict ;
+        sh:in ( "PASS" "WAIVED" ) ;
+        sh:message "SAT-VE-001: SAT verification events must end PASS or WAIVED" ;
+    ] .

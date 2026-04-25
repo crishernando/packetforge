@@ -1,0 +1,17 @@
+kind: NetworkBoundaryControl
+id: NBC-ENT-DMZ
+version: 0.1.0
+description: Stateful firewall
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647401'
+  last_modified_at: '2026-04-25T07:00:25.647402'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+control_type: firewall
+from_zone: NZ-ENT
+to_zone: NZ-DMZ
+rules: []

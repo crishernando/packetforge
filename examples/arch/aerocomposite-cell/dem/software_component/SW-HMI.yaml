@@ -1,0 +1,19 @@
+kind: SoftwareComponent
+id: SW-HMI
+version: 0.1.0
+description: Operator HMI
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647269'
+  last_modified_at: '2026-04-25T07:00:25.647270'
+  parent_baseline: null
+traces_to: []
+standards:
+- standard_id: ISA-101
+  clause: §5
+  intent: ''
+tags: []
+component_type: HMI
+language: WPF
+repository: git@example.com:hmi.git

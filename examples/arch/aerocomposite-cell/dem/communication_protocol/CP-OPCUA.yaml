@@ -1,0 +1,16 @@
+kind: CommunicationProtocol
+id: CP-OPCUA
+version: 0.1.0
+description: OPC UA northbound
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647437'
+  last_modified_at: '2026-04-25T07:00:25.647438'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+protocol_type: OPCUA
+cipher_suite: Basic256Sha256
+auth_mode: X.509

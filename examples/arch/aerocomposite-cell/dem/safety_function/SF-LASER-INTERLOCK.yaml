@@ -1,0 +1,22 @@
+kind: SafetyFunction
+id: SF-LASER-INTERLOCK
+version: 0.1.0
+description: Laser interlock when door open
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647882'
+  last_modified_at: '2026-04-25T07:00:25.647883'
+  parent_baseline: null
+traces_to: []
+standards:
+- standard_id: ISO-13849-1
+  clause: §4
+  intent: ''
+tags: []
+required_sil: SIL1
+required_pl: c
+achieved_sil: SIL1
+achieved_pl: c
+sistema_link: sistema://sf-laserilk
+response_time_ms: 100.0

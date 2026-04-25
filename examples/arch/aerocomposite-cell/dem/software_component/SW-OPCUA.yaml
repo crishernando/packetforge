@@ -1,0 +1,16 @@
+kind: SoftwareComponent
+id: SW-OPCUA
+version: 0.1.0
+description: OPC UA northbound gateway
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647275'
+  last_modified_at: '2026-04-25T07:00:25.647276'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+component_type: GATEWAY
+language: C++
+repository: git@example.com:opcua-gw.git

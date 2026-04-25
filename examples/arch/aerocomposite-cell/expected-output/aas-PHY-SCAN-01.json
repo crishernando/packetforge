@@ -1,0 +1,58 @@
+{
+  "id": "urn:packetforge:aas:PHY-SCAN-01",
+  "idShort": "AAS_PHY-SCAN-01",
+  "kind": "Instance",
+  "modelType": "Submodel",
+  "submodelElements": [
+    {
+      "idShort": "Nameplate",
+      "modelType": "SubmodelElementCollection",
+      "value": [
+        {
+          "idShort": "ManufacturerName",
+          "value": "ScanCo"
+        },
+        {
+          "idShort": "ManufacturerProductDesignation",
+          "value": "LZ-700"
+        },
+        {
+          "idShort": "SerialNumber",
+          "value": "SN-2022"
+        }
+      ]
+    },
+    {
+      "idShort": "TechnicalData",
+      "modelType": "SubmodelElementCollection",
+      "value": [
+        {
+          "idShort": "Description",
+          "value": "Laser scanner inspection"
+        },
+        {
+          "idShort": "Location",
+          "value": "Cell A3"
+        }
+      ]
+    },
+    {
+      "idShort": "RAMI",
+      "modelType": "SubmodelElementCollection",
+      "value": [
+        {
+          "idShort": "Layer",
+          "value": "ASSET"
+        },
+        {
+          "idShort": "LifeCycle",
+          "value": "INSTANCE_USAGE"
+        },
+        {
+          "idShort": "Hierarchy",
+          "value": "STATION"
+        }
+      ]
+    }
+  ]
+}

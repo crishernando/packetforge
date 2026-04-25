@@ -1,0 +1,25 @@
+kind: SafetyFunction
+id: SF-ESTOP
+version: 0.1.0
+description: Cat-0 emergency stop
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647850'
+  last_modified_at: '2026-04-25T07:00:25.647851'
+  parent_baseline: null
+traces_to: []
+standards:
+- standard_id: IEC-62061
+  clause: §5
+  intent: ''
+- standard_id: ISO-13849-1
+  clause: §4
+  intent: ''
+tags: []
+required_sil: SIL2
+required_pl: d
+achieved_sil: SIL2
+achieved_pl: d
+sistema_link: sistema://sf-estop
+response_time_ms: 180.0

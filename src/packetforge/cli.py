@@ -233,5 +233,15 @@ def schemas_export(out_dir: str) -> None:
     click.echo(f"wrote schemas to {out}")
 
 
+# ---- arch (optional extra) -------------------------------------------------
+
+try:
+    from packetforge_arch.cli import arch as _arch_group  # type: ignore
+
+    main.add_command(_arch_group)
+except ImportError:  # pragma: no cover - extra not installed
+    pass
+
+
 if __name__ == "__main__":
     main()

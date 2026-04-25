@@ -1,0 +1,74 @@
+{
+  "hazards": [
+    {
+      "id": "HAZ-CRUSH",
+      "description": "Crush hazard during robot motion"
+    },
+    {
+      "id": "HAZ-LASER",
+      "description": "Eye exposure to inspection laser"
+    },
+    {
+      "id": "HAZ-PINCH",
+      "description": "Finger pinch at tooling handoff"
+    }
+  ],
+  "risk_controls": [
+    {
+      "id": "RC-AREA-SCANNER",
+      "hazard_id": "HAZ-CRUSH"
+    },
+    {
+      "id": "RC-LASER-ENCLOSURE",
+      "hazard_id": "HAZ-LASER"
+    },
+    {
+      "id": "RC-LIGHT-CURTAIN",
+      "hazard_id": "HAZ-CRUSH"
+    }
+  ],
+  "safety_functions": [
+    {
+      "id": "SF-AREASCAN-SLOW",
+      "required_sil": "SIL1",
+      "achieved_sil": "SIL1",
+      "required_pl": "c",
+      "achieved_pl": "c"
+    },
+    {
+      "id": "SF-ESTOP",
+      "required_sil": "SIL2",
+      "achieved_sil": "SIL2",
+      "required_pl": "d",
+      "achieved_pl": "d"
+    },
+    {
+      "id": "SF-LASER-INTERLOCK",
+      "required_sil": "SIL1",
+      "achieved_sil": "SIL1",
+      "required_pl": "c",
+      "achieved_pl": "c"
+    },
+    {
+      "id": "SF-LC-STOP",
+      "required_sil": "SIL2",
+      "achieved_sil": "SIL2",
+      "required_pl": "d",
+      "achieved_pl": "d"
+    },
+    {
+      "id": "SF-OVERSPEED",
+      "required_sil": "SIL2",
+      "achieved_sil": "SIL2",
+      "required_pl": "d",
+      "achieved_pl": "d"
+    },
+    {
+      "id": "SF-TOOL-PINCH",
+      "required_sil": "SIL1",
+      "achieved_sil": "SIL1",
+      "required_pl": "c",
+      "achieved_pl": "c"
+    }
+  ]
+}

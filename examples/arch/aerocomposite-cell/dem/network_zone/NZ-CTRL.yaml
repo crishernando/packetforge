@@ -1,0 +1,19 @@
+kind: NetworkZone
+id: NZ-CTRL
+version: 0.1.0
+description: Control zone
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647376'
+  last_modified_at: '2026-04-25T07:00:25.647377'
+  parent_baseline: null
+traces_to: []
+standards:
+- standard_id: IEC-62443-3-2
+  clause: §4
+  intent: ''
+tags: []
+purdue_level: L2_SUPERVISE
+security_level: SL2
+zone_type: control

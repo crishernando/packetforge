@@ -1,0 +1,68 @@
+{
+  "id": "SM-CELL-MODE",
+  "initial": "IDLE",
+  "states": {
+    "IDLE": {
+      "on": {
+        "START": [
+          {
+            "target": "STARTING"
+          }
+        ]
+      }
+    },
+    "STARTING": {
+      "on": {
+        "STARTED": [
+          {
+            "target": "RUNNING"
+          }
+        ]
+      }
+    },
+    "RUNNING": {
+      "on": {
+        "HOLD": [
+          {
+            "target": "HOLDING"
+          }
+        ],
+        "STOP": [
+          {
+            "target": "STOPPING"
+          }
+        ],
+        "ABORT": [
+          {
+            "target": "ABORTED",
+            "cond": "estop"
+          }
+        ]
+      }
+    },
+    "HOLDING": {
+      "on": {
+        "UNHOLD": [
+          {
+            "target": "RUNNING"
+          }
+        ]
+      }
+    },
+    "STOPPING": {
+      "on": {
+        "STOPPED": [
+          {
+            "target": "STOPPED"
+          }
+        ]
+      }
+    },
+    "STOPPED": {
+      "on": {}
+    },
+    "ABORTED": {
+      "on": {}
+    }
+  }
+}

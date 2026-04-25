@@ -1,0 +1,19 @@
+kind: Requirement
+id: REQ-FUN-004
+version: 0.1.0
+description: Vision orientation accuracy
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647094'
+  last_modified_at: '2026-04-25T07:00:25.647095'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+requirement_type: FUNCTIONAL
+statement: Vision shall classify part orientation with ≥99% accuracy.
+rationale: ''
+priority: MEDIUM
+verifiable: true
+verification_method: ''

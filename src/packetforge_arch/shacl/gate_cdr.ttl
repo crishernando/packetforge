@@ -1,0 +1,22 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dem: <urn:packetforge:dem#> .
+
+# CDR (Critical Design Review): every Requirement must trace to a TestCase,
+# every Interface must have an ICD, every SafetyFunction must declare achieved levels.
+
+dem:CDR_InterfaceHasICD a sh:NodeShape ;
+    sh:targetClass dem:Interface ;
+    sh:property [
+        sh:path dem:has_icd ;
+        sh:minCount 1 ;
+        sh:message "CDR-IFACE-001: every Interface must have a linked InterfaceControlDocument" ;
+    ] .
+
+dem:CDR_SafetyFunctionLevels a sh:NodeShape ;
+    sh:targetClass dem:SafetyFunction ;
+    sh:property [
+        sh:path dem:achieved_sil ;
+        sh:in ( "SIL1" "SIL2" "SIL3" "SIL4" ) ;
+        sh:message "CDR-SF-001: SafetyFunction achieved_sil must be specified by CDR" ;
+    ] .

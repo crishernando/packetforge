@@ -1,0 +1,9 @@
+# Alarm specification
+
+Conforms to ANSI/ISA-18.2 / IEC 62682.
+
+| Tag | Priority | Setpoint | Deadband | Action |
+| --- | --- | --- | --- | --- |
+{% for s in alarms -%}
+| `{{ s.uns_path or s.id }}` | (TBD) | (TBD) | {{ s.deadband or "—" }} | (TBD) |
+{% endfor %}

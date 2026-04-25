@@ -1,0 +1,21 @@
+kind: PhysicalElement
+id: PHY-AREASCAN-01
+version: 0.1.0
+description: Area scanner
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647164'
+  last_modified_at: '2026-04-25T07:00:25.647164'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+manufacturer: SafeLight
+model: AS-540
+serial: SN-3034
+location: Cell perimeter
+rami4:
+  layer: ASSET
+  life_cycle: INSTANCE_USAGE
+  hierarchy: STATION

@@ -77,6 +77,35 @@ nav:
     - Packet lifecycle: architecture/packet-lifecycle.md
     - Gateway flow: architecture/gateway-flow.md
     - Skills: architecture/skills.md
+    - DEM (ISO 42010):
+      - Index: arch/index.md
+      - Quickstart: arch/quickstart.md
+      - DEM reference: arch/dem-reference.md
+      - Iteration model: arch/iteration-model.md
+      - Gates: arch/gates.md
+      - Standards: arch/standards.md
+      - AAS and RAMI: arch/aas-and-rami.md
+      - Safety: arch/safety.md
+      - Security: arch/security.md
+      - CI/CD integration: arch/cicd-integration.md
+      - Migration: arch/migration.md
+      - Viewpoints:
+        - Operational: arch/viewpoints/operational.md
+        - Functional: arch/viewpoints/functional.md
+        - Structural: arch/viewpoints/structural.md
+        - Behavioral: arch/viewpoints/behavioral.md
+        - Physical: arch/viewpoints/physical.md
+        - Information: arch/viewpoints/information.md
+        - Network/Security: arch/viewpoints/network_security.md
+        - Safety: arch/viewpoints/safety.md
+        - Verification: arch/viewpoints/verification.md
+        - Implementation: arch/viewpoints/implementation.md
+      - Phase artifacts:
+        - Phase 0 (Concept): arch/artifacts/phase-0.md
+        - Phase 1 (PDR): arch/artifacts/phase-1.md
+        - Phase 2 (CDR): arch/artifacts/phase-2.md
+        - Phase 3 (Implementation): arch/artifacts/phase-3.md
+        - Phase 4 (FAT/SAT): arch/artifacts/phase-4.md
   - Guides:
     - Quickstart: guides/quickstart.md
     - Local dev: guides/local-dev.md
@@ -106,6 +135,12 @@ nav:
     - Chat vs Responses: trades/chat-vs-responses.md
     - Observability depth: trades/observability-depth.md
     - Contract testing: trades/contract-testing.md
+    - DEM storage: trades/dem-storage.md
+    - Constraint language: trades/constraint-language.md
+    - Diagram format: trades/diagram-format.md
+    - AAS vs other asset models: trades/aas-vs-other-asset-models.md
+    - Safety flow: trades/safety-flow.md
+    - Standards coverage: trades/standards-coverage.md
   - ADRs:
     - Index: adrs/index.md
     - 0001 Deterministic packet baseline: adrs/0001-deterministic-packet-baseline.md
@@ -124,4 +159,11 @@ nav:
     - 0014 Dual endpoints + Skills: adrs/0014-dual-endpoints-skills.md
     - 0015 Pluggable retrieval: adrs/0015-pluggable-retrieval.md
     - 0016 OTEL hooks no-op default: adrs/0016-otel-hooks.md
+    - 0021 DEM as source of truth: adrs/0021-dem-as-source-of-truth.md
+    - 0022 Pydantic + SHACL constraints: adrs/0022-pydantic-shacl-constraints.md
+    - 0023 Four-zone change impact: adrs/0023-four-zone-change-impact.md
+    - 0024 SHACL gate validators: adrs/0024-shacl-gate-validators.md
+    - 0025 AAS + RAMI output: adrs/0025-aas-rami-output.md
+    - 0026 YAML disk storage: adrs/0026-yaml-disk-storage.md
+    - 0027 Cross-platform parity: adrs/0027-cross-platform-parity.md
   - Examples: examples/index.md

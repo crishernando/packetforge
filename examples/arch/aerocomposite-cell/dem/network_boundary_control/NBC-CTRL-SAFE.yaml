@@ -1,0 +1,17 @@
+kind: NetworkBoundaryControl
+id: NBC-CTRL-SAFE
+version: 0.1.0
+description: Hard-wired safety bus, no routed IP
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647416'
+  last_modified_at: '2026-04-25T07:00:25.647416'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+control_type: airgap
+from_zone: NZ-CTRL
+to_zone: NZ-SAFE
+rules: []

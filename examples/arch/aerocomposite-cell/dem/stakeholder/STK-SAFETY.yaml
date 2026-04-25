@@ -1,0 +1,15 @@
+kind: Stakeholder
+id: STK-SAFETY
+version: 0.1.0
+description: Owns risk assessment
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.646805'
+  last_modified_at: '2026-04-25T07:00:25.646806'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+role: Safety engineer
+organization: OEM safety team

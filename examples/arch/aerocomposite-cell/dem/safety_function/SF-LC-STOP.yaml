@@ -1,0 +1,22 @@
+kind: SafetyFunction
+id: SF-LC-STOP
+version: 0.1.0
+description: Light-curtain triggered stop
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647864'
+  last_modified_at: '2026-04-25T07:00:25.647865'
+  parent_baseline: null
+traces_to: []
+standards:
+- standard_id: ISO-13849-1
+  clause: §4
+  intent: ''
+tags: []
+required_sil: SIL2
+required_pl: d
+achieved_sil: SIL2
+achieved_pl: d
+sistema_link: sistema://sf-lcstop
+response_time_ms: 150.0

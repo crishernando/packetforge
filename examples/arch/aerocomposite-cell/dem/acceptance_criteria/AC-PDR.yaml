@@ -1,0 +1,17 @@
+kind: AcceptanceCriteria
+id: AC-PDR
+version: 0.1.0
+description: PDR acceptance criteria
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.648044'
+  last_modified_at: '2026-04-25T07:00:25.648045'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+milestone: PDR
+gate_requirements: []
+witness_required: false
+open_waivers_allowed: true

@@ -1,0 +1,15 @@
+# Subsystem specification — `{{ subsystem.id }}`
+
+- **ISA-95 type:** {{ subsystem.isa95_type.value }}
+- **Parent:** `{{ subsystem.parent_id or "(none)" }}`
+- **Children:** {% for c in subsystem.children_ids %}`{{ c }}` {% endfor %}
+
+## Description
+
+{{ subsystem.description }}
+
+## Traces
+
+{% for t in subsystem.traces_to -%}
+- `{{ t }}`
+{% endfor %}

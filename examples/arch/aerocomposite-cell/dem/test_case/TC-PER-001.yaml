@@ -1,0 +1,20 @@
+kind: TestCase
+id: TC-PER-001
+version: 0.1.0
+description: Test case for REQ-PER-001
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647988'
+  last_modified_at: '2026-04-25T07:00:25.647989'
+  parent_baseline: null
+traces_to: []
+standards:
+- standard_id: IEEE-829
+  clause: '*'
+  intent: ''
+tags: []
+requirement_ids:
+- REQ-PER-001
+procedure_id: null
+expected_outcome: takt time < 600 s for 5 panels

@@ -151,3 +151,69 @@ publish:pages:
       - public
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
+
+###############################################################################
+# packetforge-arch (ISO 42010 architecture description extension)
+###############################################################################
+
+validate:parity:
+  stage: lint
+  script:
+    - bash ci/scripts/validate_parity.sh
+
+lint:dem:
+  stage: lint
+  script:
+    - pip install -e ".[dev,arch]"
+    - bash ci/scripts/arch_validate.sh
+
+test:arch:
+  stage: test
+  script:
+    - pip install -e ".[dev,arch]"
+    - bash ci/scripts/test_arch.sh
+  artifacts:
+    when: always
+    reports:
+      junit: junit-arch.xml
+
+arch:gate:CDR:
+  stage: test
+  script:
+    - pip install -e ".[dev,arch]"
+    - bash ci/scripts/arch_gate.sh CDR
+  artifacts:
+    when: always
+    paths:
+      - gate-CDR-report.md
+    reports:
+      junit: gate-CDR-junit.xml
+
+arch:gate:FAT:
+  stage: test
+  script:
+    - pip install -e ".[dev,arch]"
+    - bash ci/scripts/arch_gate.sh FAT
+  artifacts:
+    when: always
+    paths:
+      - gate-FAT-report.md
+    reports:
+      junit: gate-FAT-junit.xml
+
+arch:impact:
+  stage: test
+  script:
+    - pip install -e ".[dev,arch]"
+    - bash ci/scripts/arch_impact.sh examples/arch/aerocomposite-cell/dem origin/dev || true
+  allow_failure: true
+
+arch:generate-preview:
+  stage: build
+  script:
+    - pip install -e ".[dev,arch]"
+    - bash ci/scripts/arch_generate.sh
+  artifacts:
+    paths:
+      - build/arch-preview/
+    expire_in: 1 week

@@ -1,0 +1,61 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dem: <urn:packetforge:dem#> .
+
+dem:DEMElementShape a sh:NodeShape ;
+    sh:targetClass dem:DEMElement ;
+    sh:property [
+        sh:path dem:id ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^[A-Z][A-Z0-9_\\-:.]*$" ;
+        sh:message "DEM-ID-001: id must match ^[A-Z][A-Z0-9_\\-:.]*$" ;
+    ] ;
+    sh:property [
+        sh:path dem:version ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:message "DEM-VER-001: version is required" ;
+    ] .
+
+dem:RequirementShape a sh:NodeShape ;
+    sh:targetClass dem:Requirement ;
+    sh:property [
+        sh:path dem:statement ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:minLength 8 ;
+        sh:message "DEM-REQ-STATEMENT-001: requirement.statement must be at least 8 characters" ;
+    ] .
+
+dem:SafetyFunctionShape a sh:NodeShape ;
+    sh:targetClass dem:SafetyFunction ;
+    sh:property [
+        sh:path dem:required_sil ;
+        sh:in ( "NONE" "SIL1" "SIL2" "SIL3" "SIL4" ) ;
+        sh:message "DEM-SF-SIL-001: required_sil must be NONE/SIL1..SIL4" ;
+    ] .
+
+dem:NetworkZoneShape a sh:NodeShape ;
+    sh:targetClass dem:NetworkZone ;
+    sh:property [
+        sh:path dem:security_level ;
+        sh:in ( "SL0" "SL1" "SL2" "SL3" "SL4" ) ;
+        sh:message "DEM-ZONE-SL-001: security_level must be SL0..SL4" ;
+    ] .
+
+dem:InterfaceShape a sh:NodeShape ;
+    sh:targetClass dem:Interface ;
+    sh:property [
+        sh:path dem:source_id ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:message "DEM-IFACE-SRC-001: interface requires source_id" ;
+    ] ;
+    sh:property [
+        sh:path dem:target_id ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:message "DEM-IFACE-TGT-001: interface requires target_id" ;
+    ] .

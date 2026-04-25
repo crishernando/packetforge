@@ -1,0 +1,37 @@
+# System Requirements Specification
+
+> Conforms to ISO/IEC/IEEE 29148:2018 §9. Generated from the DEM —
+> edit requirement YAMLs under `arch/dem/requirement/` and re-run
+> `packetforge arch generate srs`.
+
+**Total requirements:** {{ count }}
+
+## 1. Introduction
+
+This document captures the system requirements derived from the
+Domain Engineering Model (DEM).
+
+## 2. Requirements
+
+| ID | Type | Priority | Verifiable | Statement |
+| --- | --- | --- | --- | --- |
+{% for r in requirements -%}
+| `{{ r.id }}` | {{ r.requirement_type.value }} | {{ r.priority }} | {{ "yes" if r.verifiable else "no" }} | {{ r.statement }} |
+{% endfor %}
+
+## 3. Detailed requirements
+
+{% for r in requirements %}
+### {{ r.id }} — {{ r.description or r.statement[:60] }}
+
+- **Type:** {{ r.requirement_type.value }}
+- **Priority:** {{ r.priority }}
+- **Verifiable:** {{ "yes" if r.verifiable else "no" }}
+- **Verification method:** {{ r.verification_method or "(unspecified)" }}
+- **Rationale:** {{ r.rationale or "(none)" }}
+- **Standards:** {% for s in r.standards %}{{ s.standard_id }} {{ s.clause }}{% if not loop.last %}; {% endif %}{% endfor %}
+- **Traces to:** {{ r.traces_to | join(", ") }}
+
+> {{ r.statement }}
+
+{% endfor %}

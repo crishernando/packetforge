@@ -1,0 +1,19 @@
+kind: NetworkZone
+id: NZ-ENT
+version: 0.1.0
+description: Enterprise zone
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.647356'
+  last_modified_at: '2026-04-25T07:00:25.647356'
+  parent_baseline: null
+traces_to: []
+standards:
+- standard_id: IEC-62443-3-2
+  clause: §4
+  intent: ''
+tags: []
+purdue_level: L4_ENTERPRISE
+security_level: SL2
+zone_type: enterprise

@@ -1,0 +1,22 @@
+kind: LogicalSubsystem
+id: LS-CELL
+version: 0.1.0
+description: Aero-Composite Lay-up Cell
+source_file: null
+provenance:
+  created_by: unknown
+  created_at: '2026-04-25T07:00:25.646835'
+  last_modified_at: '2026-04-25T07:00:25.646836'
+  parent_baseline: null
+traces_to: []
+standards: []
+tags: []
+isa95_type: WORK_CENTER
+parent_id: null
+children_ids:
+- LS-ROBOT
+- LS-ATL
+- LS-INSP
+- LS-SAFETY
+- LS-NETWORK
+- LS-VISION
