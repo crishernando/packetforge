@@ -1,0 +1,80 @@
+name: "Feature Request"
+description: "Propose a new feature or enhancement."
+title: "[feat] "
+labels:
+  - "type:feature"
+  - "triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for proposing a feature! Fill in as much detail as possible to speed up triage.
+
+  - type: input
+    id: title
+    attributes:
+      label: "Feature title"
+      description: "One-line summary of what the feature does."
+      placeholder: "Add streaming support to the gateway health endpoint"
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: "Summary"
+      description: "2-4 sentences describing the feature and its user value."
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: "Motivation"
+      description: "Why is this needed? What pain point or opportunity does it address?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: "Acceptance criteria"
+      description: "Concrete, testable criteria. Use checklist format."
+      value: |
+        - [ ] ...
+        - [ ] Tests added under `tests/`
+        - [ ] Docs updated under `docs/`
+        - [ ] CHANGELOG entry added
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_approach
+    attributes:
+      label: "Proposed approach"
+      description: "High-level design sketch. Don't over-specify — leave room for the implementer."
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: "Scope"
+      description: "What is explicitly IN scope and what is OUT of scope for this issue."
+      value: |
+        **In scope:**
+        -
+
+        **Out of scope:**
+        -
+
+  - type: textarea
+    id: risks
+    attributes:
+      label: "Risks"
+      description: "Known risks, dependencies, or blockers."
+
+  - type: input
+    id: traceability
+    attributes:
+      label: "Traceability"
+      description: "Link to ADR, spec section, DEM element, or design doc if any."
+      placeholder: "docs/adrs/0007-openapi-3-1-truth.md or N/A"

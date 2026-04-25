@@ -1,0 +1,31 @@
+name: "Issue State Sync"
+
+on:
+  pull_request:
+    types: [opened, closed, ready_for_review, converted_to_draft]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+jobs:
+  sync-state:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync issue state from PR event
+        env:
+          GH_TOKEN:      ${{ secrets.GITHUB_TOKEN }}
+          REPO:          ${{ github.repository }}
+          PR_NUMBER:     ${{ github.event.pull_request.number }}
+          PR_ACTION:     ${{ github.event.action }}
+          PR_MERGED:     ${{ github.event.pull_request.merged }}
+          PR_BASE_BRANCH: ${{ github.event.pull_request.base.ref }}
+          PR_BODY:       ${{ github.event.pull_request.body }}
+        run: bash ci/scripts/issue_state_sync.sh

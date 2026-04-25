@@ -1,0 +1,37 @@
+name: "Issue → Branch Automation"
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  create-branch:
+    runs-on: ubuntu-latest
+    # Only fire when state:ready is added AND branch:created is NOT already present
+    if: >
+      github.event.label.name == 'state:ready' &&
+      !contains(toJson(github.event.issue.labels.*.name), 'branch:created')
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compute branch + create
+        env:
+          GH_TOKEN:         ${{ secrets.GITHUB_TOKEN }}
+          REPO:             ${{ github.repository }}
+          ISSUE_NUMBER:     ${{ github.event.issue.number }}
+          ISSUE_TITLE:      ${{ github.event.issue.title }}
+          ISSUE_BODY:       ${{ github.event.issue.body }}
+          ISSUE_LABELS_CSV: ${{ join(github.event.issue.labels.*.name, ',') }}
+          ISSUE_TEMPLATE:   feature.yml
+          BASE_BRANCH:      dev
+        run: bash ci/scripts/issue_to_branch.sh

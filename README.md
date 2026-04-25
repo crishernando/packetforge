@@ -3,6 +3,7 @@
 [![CI](https://example.com/packetforge/actions/workflows/ci.yml/badge.svg)](https://example.com/packetforge/actions)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue.svg)](pyproject.toml)
+[![Platforms](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey.svg)](docs/guides/local-dev.md)
 
 **packetforge** is an Apache-2.0 Python project that unifies two complementary ideas into a
 single coherent codebase:
@@ -27,13 +28,35 @@ The two halves share one type system, one observability model, and one docs site
 
 ### Install from source
 
+**Linux / macOS:**
 ```bash
-git clone https://example.com/packetforge
+git clone https://github.com/crishernando/packetforge
 cd packetforge
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 packetforge --help
 ```
+
+**Windows (PowerShell 7+):**
+```powershell
+git clone https://github.com/crishernando/packetforge
+cd packetforge
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -e ".[dev]"
+packetforge --help
+```
+
+### Run the CI pipeline locally
+
+| Shell | Command | Notes |
+|-------|---------|-------|
+| Linux / macOS | `bash ci/run.sh ci-local` | Full local pipeline |
+| Windows (pwsh) | `pwsh ci/run.ps1 ci-local` | Full local pipeline — PowerShell 7 native |
+| VS Code | `Ctrl+Shift+P` → **Tasks: Run Task** → **ci-local** | Auto-selects shell per OS |
+
+All stages are defined in [`ci/stages.json`](ci/stages.json). Every `ci/scripts/*.sh`
+has a `*.ps1` mirror with identical semantics. No WSL required on Windows. # allow-wsl-mention
 
 ### Run the end-to-end demo (no Docker)
 
@@ -71,6 +94,43 @@ Drop [`examples/05_opencode_config.json`](examples/05_opencode_config.json) into
 
 ---
 
+## Cross-platform support
+
+packetforge automation runs natively on Linux, macOS, and Windows — no compatibility
+shim (WSL, Cygwin, MSYS2) required. # allow-wsl-mention
+
+| Capability | Linux / macOS | Windows |
+|------------|--------------|---------|
+| Python / pip / pytest | bash | pwsh |
+| CI stage dispatcher | `bash ci/run.sh <stage>` | `pwsh ci/run.ps1 <stage>` |
+| Build targets | `bash ci/run.sh <target>` | `.\ci\build.ps1 <target>` |
+| Git hooks | `bash` hooks auto-installed | `.cmd` shims → `.ps1` via `pwsh` |
+| VS Code tasks | bash override | pwsh override |
+| GitHub Actions | ubuntu-latest | windows-latest (shell: pwsh) |
+
+For detailed Windows setup, see [docs/guides/local-dev.md](docs/guides/local-dev.md).
+For the design rationale, see [ADR-0020](docs/adrs/0020-cross-platform-shell-parity.md).
+
+---
+
+## Branch workflow
+
+This project uses a GitFlow-lite model. Branches are created automatically from GitHub
+issues — no manual branching needed.
+
+```
+main  ──────────────────────────────── (protected, always releasable)
+         ↑ release PR
+dev   ────────────────────────────────
+         ↑ feature PR
+feature/0042-add-retry-jitter  ───────
+```
+
+See [branch-governance.md](docs/guides/branch-governance.md) and
+[issue-driven-development.md](docs/guides/issue-driven-development.md).
+
+---
+
 ## Architecture at a glance
 
 ```mermaid
@@ -101,6 +161,11 @@ packetforge/
 │   ├── mock_internal/  # non-OpenAI-shaped reference endpoint
 │   ├── publishing/     # MkDocs output publisher
 │   └── cli.py
+├── ci/
+│   ├── scripts/        # *.sh + *.ps1 pairs (all stages) + lib/*.py helpers
+│   ├── stages.json     # registry of all 36 stages
+│   ├── run.sh          # bash stage dispatcher
+│   └── run.ps1         # pwsh stage dispatcher
 ├── specs/              # OpenAPI 3.1 + JSON Schemas + Spectral ruleset
 ├── tests/              # unit, contract, provider_conformance, integration, regression
 ├── docs/               # MkDocs Material site (architecture, guides, trades, ADRs)
@@ -127,6 +192,13 @@ packetforge/
 - **OpenAPI 3.1 as the contract** — Spectral-linted, schemathesis-tested, vendored as
   [`specs/openapi/gateway.yaml`](specs/openapi/gateway.yaml). See
   [ADR-0010](docs/adrs/ADR-0010-openapi.md).
+- **GitFlow-lite + issue-driven automation** — `main`/`dev` protected; feature branches
+  created automatically from GitHub issues. See
+  [ADR-0017](docs/adrs/0017-gitflow-lite.md) and
+  [ADR-0018](docs/adrs/0018-issue-driven-branch-automation.md).
+- **Windows-native PowerShell 7+** — all `*.sh` scripts have `*.ps1` mirrors; no WSL # allow-wsl-mention
+  dependency anywhere. See
+  [ADR-0020](docs/adrs/0020-cross-platform-shell-parity.md).
 
 The full list of trade studies lives in [`docs/trades/`](docs/trades/).
 
@@ -134,12 +206,20 @@ The full list of trade studies lives in [`docs/trades/`](docs/trades/).
 
 ## Testing
 
+**Linux / macOS:**
 ```bash
-pytest -q                 # unit + provider conformance + integration (all offline)
-pytest -m contract        # OpenAPI contract tests via schemathesis
-pytest -m regression      # 7-task behavioral corpus
-mkdocs build --strict     # self-documented site
-bash scripts/lint_openapi.sh   # Spectral (requires npx if available)
+pytest -q                        # unit + provider conformance + integration (all offline)
+pytest -m contract               # OpenAPI contract tests via schemathesis
+pytest -m regression             # 7-task behavioral corpus
+mkdocs build --strict            # self-documented site
+bash ci/run.sh lint              # ruff + mypy + openapi
+```
+
+**Windows (PowerShell 7+):**
+```powershell
+pytest -q                        # same — pytest runs via Python directly
+pwsh ci/run.ps1 lint             # ruff + mypy + openapi (PS7 native)
+pwsh ci/run.ps1 ci-local         # full local pipeline
 ```
 
 Every test uses the deterministic `MockAdapter` or a local `httpx.ASGITransport` against

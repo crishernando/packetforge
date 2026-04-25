@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# .githooks/pre-push — run unit tests before pushing a feature/fix/chore branch.
+#
+# Only runs on feature/*, fix/*, chore/*, docs/*, security/* branches.
+# Skips automatically on release/* and on main/dev (CI handles those).
+#
+# Bypass: GIT_PRE_PUSH_SKIP=1 git push
+
+set -euo pipefail
+
+BRANCH="$(git symbolic-ref --short HEAD 2>/dev/null || echo "")"
+
+# Only gate on feature/issue branches
+if ! echo "${BRANCH}" | grep -qE '^(feature|fix|chore|docs|security)/'; then
+  exit 0
+fi
+
+# Bypass flag
+if [[ "${GIT_PRE_PUSH_SKIP:-0}" == "1" ]]; then
+  echo "[pre-push] Skipped via GIT_PRE_PUSH_SKIP=1"
+  exit 0
+fi
+
+echo "[pre-push] Running unit tests before push to ${BRANCH}..."
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+bash "${REPO_ROOT}/ci/scripts/test_unit.sh"
+
+echo "[pre-push] Unit tests passed. Proceeding with push."

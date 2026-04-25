@@ -89,23 +89,7 @@ nav:
   - Reference:
     - API: reference/api.md
     - Schemas: reference/schemas.md
-  - Trades:
-    - Index: trades/index.md
-    - Packet vs autonomous: trades/packet-vs-autonomous.md
-    - PydanticAI vs raw: trades/pydanticai-vs-raw.md
-    - LiteLLM vs direct: trades/litellm-vs-direct.md
-    - LangGraph vs custom: trades/langgraph-vs-custom.md
-    - Gateway shim vs full provider: trades/gateway-shim-vs-full-provider.md
-    - Retrieval pluggable: trades/retrieval-pluggable.md
-    - Docs platform: trades/mkdocs-vs-sphinx-vs-docusaurus.md
-    - SSE vs WebSocket vs chunked: trades/sse-vs-websocket-vs-chunked.md
-    - FastAPI vs Litestar: trades/fastapi-vs-litestar.md
-    - OpenAPI vs JSON Schema vs gRPC: trades/openapi-vs-jsonschema-vs-grpc.md
-    - CI/CD platform: trades/cicd-platform.md
-    - Auth strategy: trades/auth-strategy.md
-    - Chat vs Responses: trades/chat-vs-responses.md
-    - Observability depth: trades/observability-depth.md
-    - Contract testing: trades/contract-testing.md
+
   - ADRs:
     - Index: adrs/index.md
     - 0001 Deterministic packet baseline: adrs/0001-deterministic-packet-baseline.md
@@ -124,4 +108,31 @@ nav:
     - 0014 Dual endpoints + Skills: adrs/0014-dual-endpoints-skills.md
     - 0015 Pluggable retrieval: adrs/0015-pluggable-retrieval.md
     - 0016 OTEL hooks no-op default: adrs/0016-otel-hooks.md
+    - 0017 GitFlow-Lite main+dev: adrs/0017-gitflow-lite.md
+    - 0018 Issue-Driven Branch Automation: adrs/0018-issue-driven-branch-automation.md
+    - 0019 Conventional Commits: adrs/0019-conventional-commits.md
+    - 0020 Cross-Platform Shell Parity: adrs/0020-cross-platform-shell-parity.md
+  - Governance:
+    - Branch governance: guides/branch-governance.md
+    - Issue-driven development: guides/issue-driven-development.md
+    - GitLab mirror: guides/gitlab-mirror.md
+  - Trades:
+    - Index: trades/index.md
+    - Branching model: trades/branching-model.md
+    - Cross-platform shell: trades/cross-platform-shell.md
+    - Packet vs autonomous: trades/packet-vs-autonomous.md
+    - PydanticAI vs raw: trades/pydanticai-vs-raw.md
+    - LiteLLM vs direct: trades/litellm-vs-direct.md
+    - LangGraph vs custom: trades/langgraph-vs-custom.md
+    - Gateway shim vs full provider: trades/gateway-shim-vs-full-provider.md
+    - Retrieval pluggable: trades/retrieval-pluggable.md
+    - Docs platform: trades/mkdocs-vs-sphinx-vs-docusaurus.md
+    - SSE vs WebSocket vs chunked: trades/sse-vs-websocket-vs-chunked.md
+    - FastAPI vs Litestar: trades/fastapi-vs-litestar.md
+    - OpenAPI vs JSON Schema vs gRPC: trades/openapi-vs-jsonschema-vs-grpc.md
+    - CI/CD platform: trades/cicd-platform.md
+    - Auth strategy: trades/auth-strategy.md
+    - Chat vs Responses: trades/chat-vs-responses.md
+    - Observability depth: trades/observability-depth.md
+    - Contract testing: trades/contract-testing.md
   - Examples: examples/index.md

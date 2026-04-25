@@ -1,0 +1,43 @@
+name: "Create Release PR"
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release (e.g. 0.4.0 — without leading v)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup venv
+        run: bash ci/scripts/setup_venv.sh
+
+      - name: Generate changelog
+        env:
+          PACKETFORGE_REPO_ROOT: ${{ github.workspace }}
+          RELEASE_VERSION: ${{ github.event.inputs.version }}
+        run: bash ci/scripts/changelog_update.sh
+
+      - name: Create release PR
+        env:
+          GH_TOKEN:        ${{ secrets.GITHUB_TOKEN }}
+          REPO:            ${{ github.repository }}
+          RELEASE_VERSION: ${{ github.event.inputs.version }}
+          HEAD_BRANCH:     dev
+          BASE_BRANCH:     main
+        run: bash ci/scripts/release_pr.sh

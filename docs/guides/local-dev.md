@@ -72,3 +72,73 @@ pre-commit install
 
 This wires `ruff format`, `ruff check`, and a YAML/JSON linter into your
 git commit hook, all delegating to the same `ci/scripts/*.sh` used by CI.
+
+---
+
+## Windows native development
+
+PowerShell 7+ is the supported Windows shell for packetforge. Every `*.sh`
+script has a sibling `*.ps1` that produces identical output and artifacts.
+
+### Prerequisites
+
+1. **PowerShell 7+** — download from [github.com/PowerShell/PowerShell](https://github.com/PowerShell/PowerShell/releases). Verify: `pwsh --version` should show `7.x`.
+2. **Python 3.12+** — [python.org/downloads](https://www.python.org/downloads/).
+3. **Git for Windows** — [gitforwindows.org](https://gitforwindows.org/). Includes Git Bash (MINGW64) as a bonus.
+4. **Node.js 20+** (optional, for Spectral OpenAPI linting) — [nodejs.org](https://nodejs.org/).
+5. **Docker Desktop** (optional, for `compose-up`) — [docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop/).
+
+### Getting started (PowerShell)
+
+```powershell
+# Clone and set up
+git clone https://github.com/crishernando/packetforge.git
+cd packetforge
+
+# Full bootstrap (venv + npm + hooks)
+pwsh ci/run.ps1 setup
+
+# Or use the build.ps1 target dispatcher:
+.\ci\build.ps1 setup
+```
+
+### Running tasks
+
+| Goal | PowerShell | Linux/macOS |
+|------|-----------|-------------|
+| Run unit tests | `.\ci\build.ps1 test-unit` | `make -C ci test-unit` |
+| Run linter | `.\ci\build.ps1 lint` | `make -C ci lint` |
+| Build docs | `.\ci\build.ps1 docs` | `make -C ci docs` |
+| Full pipeline | `.\ci\build.ps1 ci-local` | `make -C ci ci-local` |
+| Stage dispatcher | `pwsh ci/run.ps1 <stage>` | `bash ci/run.sh <stage>` |
+
+All stages are listed in `ci/stages.json`.
+
+### VS Code on Windows
+
+The task picker (`Ctrl+Shift+P → Tasks: Run Task`) works identically on all OSes.
+VS Code auto-selects the `windows` override (pwsh) or `linux`/`osx` override (bash)
+based on your OS. No manual configuration needed.
+
+### Git hooks on Windows
+
+```powershell
+# Installs .git/hooks/*.cmd shims that delegate to the .ps1 hooks via pwsh
+pwsh -NoProfile -File .githooks/install.ps1
+
+# Or run as part of full setup:
+.\ci\build.ps1 setup
+```
+
+### Git Bash on Windows (acceptable alternative)
+
+**PowerShell 7+ is the supported Windows shell.** Git Bash (MINGW64, included
+with Git for Windows) will also run the `*.sh` scripts as-is and is acceptable
+for contributors who prefer a bash-style workflow on Windows. No WSL is # allow-wsl-mention
+required or supported.
+
+### Docker Desktop prerequisite
+
+The `compose-up` / `compose-down` tasks require Docker Desktop for Windows.
+This is the only task with an additional Windows prerequisite beyond pwsh +
+Python + Git.
