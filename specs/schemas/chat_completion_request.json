@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/packetforge/schemas/chat_completion_request.json",
+  "title": "ChatCompletionRequest",
+  "type": "object",
+  "required": ["model", "messages"],
+  "additionalProperties": true,
+  "properties": {
+    "model": {"type": "string", "minLength": 1},
+    "messages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["role"],
+        "properties": {
+          "role": {"enum": ["system", "user", "assistant", "tool"]},
+          "content": {
+            "oneOf": [
+              {"type": "string"},
+              {"type": "array"},
+              {"type": "null"}
+            ]
+          },
+          "name": {"type": "string"},
+          "tool_call_id": {"type": "string"},
+          "tool_calls": {"type": "array"}
+        }
+      }
+    },
+    "stream": {"type": "boolean"},
+    "temperature": {"type": "number", "minimum": 0, "maximum": 2},
+    "top_p": {"type": "number", "minimum": 0, "maximum": 1},
+    "max_tokens": {"type": "integer", "minimum": 1},
+    "n": {"type": "integer", "minimum": 1, "maximum": 1},
+    "stop": {"oneOf": [{"type": "string"}, {"type": "array"}]},
+    "tools": {"type": "array"},
+    "tool_choice": {
+      "oneOf": [
+        {"enum": ["auto", "none", "required"]},
+        {"type": "object"}
+      ]
+    },
+    "response_format": {"type": "object"},
+    "seed": {"type": "integer"},
+    "user": {"type": "string"},
+    "metadata": {"type": "object"}
+  }
+}

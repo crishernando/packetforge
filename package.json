@@ -1,0 +1,13 @@
+{
+  "name": "packetforge-tools",
+  "private": true,
+  "description": "Node-side tooling: Spectral OpenAPI linting. Python is the primary language; this file exists only so npm-installed CLI tools can be invoked from ci/scripts/lint_openapi.sh.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "lint:openapi": "spectral lint --ruleset specs/spectral.yaml specs/openapi/gateway.yaml",
+    "lint:openapi:json": "spectral lint --ruleset specs/spectral.yaml --format json specs/openapi/gateway.yaml"
+  },
+  "devDependencies": {
+    "@stoplight/spectral-cli": "^6.11.1"
+  }
+}

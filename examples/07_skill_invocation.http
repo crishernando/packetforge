@@ -1,0 +1,43 @@
+### Skill invocation — header AND body forms
+### Header form takes precedence; body field is stripped before forwarding.
+
+@host = http://localhost:8080
+@model = gpt-5.4-mini
+@apikey = sk-packetforge-dev
+
+### A) Skill via X-Packetforge-Skill header
+POST {{host}}/v1/chat/completions
+Authorization: Bearer {{apikey}}
+Content-Type: application/json
+X-Packetforge-Skill: explain-diff
+
+{
+  "model": "{{model}}",
+  "messages": [
+    {"role": "user", "content": "diff --git a/x.py b/x.py\n+print('hello')\n"}
+  ]
+}
+
+### B) Skill via body field
+POST {{host}}/v1/chat/completions
+Authorization: Bearer {{apikey}}
+Content-Type: application/json
+
+{
+  "model": "{{model}}",
+  "skill": "summarize-spec",
+  "messages": [
+    {"role": "user", "content": "GET /widgets returns a paginated list."}
+  ]
+}
+
+### C) Skill on /v1/responses (header form)
+POST {{host}}/v1/responses
+Authorization: Bearer {{apikey}}
+Content-Type: application/json
+X-Packetforge-Skill: propose-patch
+
+{
+  "model": "{{model}}",
+  "input": "Bug: division by zero when count is 0 in src/x.py:42"
+}

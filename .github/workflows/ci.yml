@@ -1,0 +1,151 @@
+# GitHub Actions — faithful mirror of .gitlab-ci.yml.
+#
+# Both pipelines call the same ci/scripts/*.sh scripts so behaviour is
+# identical. The shell-script abstraction is the contract. See
+# docs/trades/cicd-platform.md and docs/adrs/0011-canonical-gitlab-ci-with-github-actions-mirror.md.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CI_ARTIFACTS_DIR: ./.ci-artifacts
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: bash ci/scripts/setup_venv.sh
+
+  lint-python:
+    needs: setup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: bash ci/scripts/setup_venv.sh
+      - run: bash ci/scripts/lint_python.sh
+
+  lint-openapi:
+    needs: setup
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: bash ci/scripts/setup_npm.sh
+      - run: bash ci/scripts/lint_openapi.sh
+
+  lint-yaml:
+    needs: setup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: bash ci/scripts/setup_venv.sh
+      - run: bash ci/scripts/validate_yaml.sh
+
+  test-unit:
+    needs: [lint-python]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: bash ci/scripts/setup_venv.sh
+      - run: bash ci/scripts/test_unit.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: junit-unit
+          path: .ci-artifacts/
+
+  test-contract:
+    needs: [setup]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: bash ci/scripts/setup_venv.sh
+      - run: bash ci/scripts/test_contract.sh
+
+  test-provider:
+    needs: [setup]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: bash ci/scripts/setup_venv.sh
+      - run: bash ci/scripts/test_provider.sh
+
+  test-integration:
+    needs: [setup]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: bash ci/scripts/setup_venv.sh
+      - run: bash ci/scripts/test_integration.sh
+
+  test-regression:
+    needs: [setup]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: bash ci/scripts/setup_venv.sh
+      - run: bash ci/scripts/test_regression.sh
+
+  build-docs:
+    needs: [test-unit]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: bash ci/scripts/setup_venv.sh
+      - run: bash ci/scripts/docs.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site/
+
+  build-package:
+    needs: [test-unit]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: bash ci/scripts/setup_venv.sh
+      - run: bash ci/scripts/package.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/

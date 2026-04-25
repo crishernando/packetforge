@@ -1,0 +1,127 @@
+site_name: packetforge
+site_description: Deterministic TaskPacket architecture + OpenCode-compatible gateway.
+site_author: packetforge contributors
+repo_url: https://example.com/packetforge
+repo_name: packetforge
+edit_uri: ""
+
+strict: true
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - content.code.annotate
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to system preference
+
+plugins:
+  - search
+  - mkdocstrings:
+      default_handler: python
+      handlers:
+        python:
+          paths: [src]
+          options:
+            show_root_heading: true
+            show_source: false
+            members_order: source
+            docstring_style: google
+            heading_level: 3
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.snippets
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+
+nav:
+  - Home: index.md
+  - Architecture:
+    - Overview: architecture/overview.md
+    - Packet lifecycle: architecture/packet-lifecycle.md
+    - Gateway flow: architecture/gateway-flow.md
+    - Skills: architecture/skills.md
+  - Guides:
+    - Quickstart: guides/quickstart.md
+    - Local dev: guides/local-dev.md
+    - CI/CD: guides/cicd.md
+    - Auth: guides/auth.md
+    - Observability: guides/observability.md
+    - Packet authoring: guides/packet-authoring.md
+    - Custom provider: guides/custom-provider.md
+    - Gateway deployment: guides/gateway-deployment.md
+  - Reference:
+    - API: reference/api.md
+    - Schemas: reference/schemas.md
+  - Trades:
+    - Index: trades/index.md
+    - Packet vs autonomous: trades/packet-vs-autonomous.md
+    - PydanticAI vs raw: trades/pydanticai-vs-raw.md
+    - LiteLLM vs direct: trades/litellm-vs-direct.md
+    - LangGraph vs custom: trades/langgraph-vs-custom.md
+    - Gateway shim vs full provider: trades/gateway-shim-vs-full-provider.md
+    - Retrieval pluggable: trades/retrieval-pluggable.md
+    - Docs platform: trades/mkdocs-vs-sphinx-vs-docusaurus.md
+    - SSE vs WebSocket vs chunked: trades/sse-vs-websocket-vs-chunked.md
+    - FastAPI vs Litestar: trades/fastapi-vs-litestar.md
+    - OpenAPI vs JSON Schema vs gRPC: trades/openapi-vs-jsonschema-vs-grpc.md
+    - CI/CD platform: trades/cicd-platform.md
+    - Auth strategy: trades/auth-strategy.md
+    - Chat vs Responses: trades/chat-vs-responses.md
+    - Observability depth: trades/observability-depth.md
+    - Contract testing: trades/contract-testing.md
+  - ADRs:
+    - Index: adrs/index.md
+    - 0001 Deterministic packet baseline: adrs/0001-deterministic-packet-baseline.md
+    - 0002 PydanticAI execution: adrs/0002-pydanticai-execution.md
+    - 0003 Portable adapter: adrs/0003-portable-adapter.md
+    - 0004 LangGraph optional refinement: adrs/0004-langgraph-optional-refinement.md
+    - 0005 OpenAI-compatible gateway: adrs/0005-openai-compatible-gateway.md
+    - 0006 AI-SDK-V3 contract in Python: adrs/0006-ai-sdk-v3-contract-python.md
+    - 0007 OpenAPI 3.1 truth: adrs/0007-openapi-3-1-truth.md
+    - 0008 MkDocs Material: adrs/0008-mkdocs-material.md
+    - 0009 FastAPI for gateway: adrs/0009-fastapi-for-gateway.md
+    - 0010 SSE for streaming: adrs/0010-sse-for-streaming.md
+    - 0011 GitLab CI canonical: adrs/0011-gitlab-ci-canonical.md
+    - 0012 Shell-script CI abstraction: adrs/0012-shell-script-ci.md
+    - 0013 Composite Auth: adrs/0013-composite-auth.md
+    - 0014 Dual endpoints + Skills: adrs/0014-dual-endpoints-skills.md
+    - 0015 Pluggable retrieval: adrs/0015-pluggable-retrieval.md
+    - 0016 OTEL hooks no-op default: adrs/0016-otel-hooks.md
+  - Examples: examples/index.md

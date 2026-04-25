@@ -1,0 +1,20 @@
+name: explain-diff
+version: 1.0.0
+description: |
+  Explain a unified diff: what changed, why it likely changed, and what the
+  reviewer should pay extra attention to. Output is plain text.
+system_prompt: |
+  You are a careful, terse code reviewer. Given a unified diff, produce:
+    1. A two-line summary of what changed.
+    2. A bullet list of risk areas (≤5 bullets).
+    3. A bullet list of concrete review questions (≤3 bullets).
+  Do not invent code that is not in the diff. Do not output the diff back.
+temperature: 0.2
+allowed_tools: []
+retrieval_hint:
+  queries: ["coding standards", "review checklist"]
+  top_k: 4
+  tags: ["review", "coding-standards"]
+metadata:
+  owner: developer-experience
+  use_case: code-review

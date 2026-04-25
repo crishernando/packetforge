@@ -1,0 +1,31 @@
+name: propose-patch
+version: 1.0.0
+description: |
+  Propose a minimal patch (in unified-diff format) that resolves a described
+  bug. Output JSON for downstream tooling.
+system_prompt: |
+  You are a precise code-fix assistant. Read the bug description and the
+  cited source. Reply ONLY with JSON matching the response_format schema.
+  Do not include explanations outside the JSON. Keep diffs minimal.
+temperature: 0.1
+response_format:
+  type: json_schema
+  json_schema:
+    name: PatchProposal
+    schema:
+      type: object
+      additionalProperties: false
+      required: [summary, diff, files_touched]
+      properties:
+        summary: { type: string }
+        diff: { type: string }
+        files_touched:
+          type: array
+          items: { type: string }
+allowed_tools: []
+retrieval_hint:
+  queries: ["recent commits", "regression tests"]
+  top_k: 3
+metadata:
+  owner: developer-experience
+  use_case: bug-fix-proposal

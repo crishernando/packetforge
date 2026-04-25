@@ -1,0 +1,7 @@
+# Reusable docs-build template.
+.docs:build:
+  script:
+    - bash ci/scripts/docs.sh
+  artifacts:
+    paths:
+      - site/

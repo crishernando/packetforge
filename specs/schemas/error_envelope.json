@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/packetforge/schemas/error_envelope.json",
+  "title": "ErrorEnvelope",
+  "description": "Standard error response shape for all gateway endpoints.",
+  "type": "object",
+  "required": ["error"],
+  "additionalProperties": false,
+  "properties": {
+    "error": {
+      "type": "object",
+      "required": ["type", "message"],
+      "additionalProperties": true,
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Stable error class identifier.",
+          "enum": [
+            "invalid_request",
+            "unauthorized",
+            "model_not_found",
+            "rate_limited",
+            "service_unavailable",
+            "upstream_error",
+            "upstream_unavailable",
+            "internal_error",
+            "not_found",
+            "provider_error",
+            "api_call_error",
+            "too_many_requests",
+            "invalid_response_data",
+            "no_content_generated",
+            "empty_response_body",
+            "unsupported_functionality"
+          ]
+        },
+        "message": {"type": "string"},
+        "status": {"type": "integer", "minimum": 100, "maximum": 599},
+        "request_id": {"type": ["string", "null"]},
+        "details": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

@@ -1,0 +1,437 @@
+openapi: 3.1.0
+info:
+  title: packetforge gateway
+  version: 0.1.0
+  summary: OpenAI-compatible compatibility gateway for the internal GPT-5.4-mini endpoint.
+  description: |
+    The packetforge gateway translates OpenAI-shaped `/v1/chat/completions`
+    requests to and from a non-OpenAI internal endpoint. It mirrors the
+    AI SDK V3 `LanguageModelV3` semantics (prompt parts, finish reasons,
+    usage accounting, tool-call mapping, normalized errors) so any OpenAI
+    client — OpenCode, Vercel AI SDK with `@ai-sdk/openai-compatible`,
+    LangChain — works unmodified.
+  license:
+    name: Apache-2.0
+    identifier: Apache-2.0
+  contact:
+    name: packetforge maintainers
+    url: https://example.com/packetforge
+servers:
+  - url: http://localhost:8080
+    description: Local dev / docker compose
+  - url: https://gateway.example.com
+    description: Production
+security:
+  - bearerAuth: []
+  - {}  # auth optional in dev mode
+tags:
+  - name: chat
+    description: Chat completions
+  - name: models
+    description: Model discovery
+  - name: health
+    description: Liveness & readiness
+paths:
+  /healthz:
+    get:
+      tags: [health]
+      summary: Liveness probe
+      operationId: healthz
+      security: []
+      responses:
+        "200":
+          description: Service is alive.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+              example:
+                status: ok
+                version: 0.1.0
+                service: packetforge-gateway
+  /readyz:
+    get:
+      tags: [health]
+      summary: Readiness probe
+      operationId: readyz
+      security: []
+      responses:
+        "200":
+          description: Service is ready to serve traffic.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string }
+                example:
+                  status: ready
+  /v1/models:
+    get:
+      tags: [models]
+      summary: List available models
+      operationId: listModels
+      responses:
+        "200":
+          description: List of model aliases served by this gateway.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ModelList"
+              example:
+                object: list
+                data:
+                  - id: gpt-5.4-mini
+                    object: model
+                    created: 1700000000
+                    owned_by: packetforge
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /v1/models/{model_id}:
+    get:
+      tags: [models]
+      summary: Retrieve model
+      operationId: retrieveModel
+      parameters:
+        - in: path
+          name: model_id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: A single model record.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Model"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /v1/chat/completions:
+    post:
+      tags: [chat]
+      summary: Create a chat completion (sync or SSE stream)
+      operationId: createChatCompletion
+      description: |
+        OpenAI-compatible chat completions endpoint.
+
+        Set `stream: true` to receive a `text/event-stream` of OpenAI-shaped
+        chunks; the stream terminates with `data: [DONE]`.
+
+        Responses are translated from the internal `/infer` endpoint.
+      parameters:
+        - in: header
+          name: x-trace-id
+          required: false
+          description: Caller-supplied trace ID; echoed in the response.
+          schema: { type: string }
+        - in: header
+          name: x-request-id
+          required: false
+          description: Caller-supplied request ID; echoed in the response.
+          schema: { type: string }
+        - in: header
+          name: x-packetforge-signature
+          required: false
+          description: Optional HMAC-SHA256 signature of the raw body.
+          schema: { type: string, pattern: "^sha256=[0-9a-f]{64}$" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatCompletionRequest"
+            examples:
+              minimal:
+                summary: Minimal user message
+                value:
+                  model: gpt-5.4-mini
+                  messages:
+                    - role: user
+                      content: "Summarize this changelog."
+              with_tools:
+                summary: Tool call request
+                value:
+                  model: gpt-5.4-mini
+                  messages:
+                    - role: user
+                      content: "Use the tool to look up packetforge."
+                  tools:
+                    - type: function
+                      function:
+                        name: search
+                        description: search the index
+                        parameters:
+                          type: object
+                          properties:
+                            q: { type: string }
+                          required: [q]
+                  tool_choice: auto
+              streaming:
+                summary: SSE streaming
+                value:
+                  model: gpt-5.4-mini
+                  stream: true
+                  messages:
+                    - role: user
+                      content: "Stream a paragraph about packetforge."
+      responses:
+        "200":
+          description: |
+            Either a single chat completion JSON, or an SSE stream of chunks
+            terminated by `data: [DONE]`. Content negotiation is via the
+            request's `stream` field, not `Accept`.
+          headers:
+            x-trace-id:
+              schema: { type: string }
+            x-request-id:
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatCompletion"
+            text/event-stream:
+              schema:
+                type: string
+                description: |
+                  SSE stream. Each event is `data: <json-chunk>` matching
+                  `ChatCompletionChunk`, terminated by `data: [DONE]`.
+              example: |
+                data: {"id":"chatcmpl-abc","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"role":"assistant"},"finish_reason":null}]}
+
+                data: {"id":"chatcmpl-abc","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":"Hello"},"finish_reason":null}]}
+
+                data: {"id":"chatcmpl-abc","object":"chat.completion.chunk","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":5,"completion_tokens":1,"total_tokens":6}}
+
+                data: [DONE]
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "502":
+          $ref: "#/components/responses/UpstreamError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+      x-packetforge-guards:
+        - auth
+        - rate_limit
+        - schema_validation
+        - circuit_breaker
+        - redaction
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: opaque
+      description: Bearer token registered in `GatewaySettings.api_keys`.
+  responses:
+    BadRequest:
+      description: Request rejected by schema validator or guards.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+    Unauthorized:
+      description: Missing or invalid bearer / signature.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+    NotFound:
+      description: Model not found.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+    RateLimited:
+      description: Per-user token-bucket exhausted.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+    UpstreamError:
+      description: Internal endpoint returned 5xx or invalid data.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+    Unavailable:
+      description: Circuit breaker open.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+  schemas:
+    HealthResponse:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string, enum: [ok] }
+        version: { type: string }
+        service: { type: string }
+    Model:
+      type: object
+      required: [id, object]
+      properties:
+        id: { type: string }
+        object: { type: string, enum: [model] }
+        created: { type: integer }
+        owned_by: { type: string }
+    ModelList:
+      type: object
+      required: [object, data]
+      properties:
+        object: { type: string, enum: [list] }
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/Model" }
+    ChatMessage:
+      type: object
+      required: [role]
+      properties:
+        role: { type: string, enum: [system, user, assistant, tool] }
+        content:
+          oneOf:
+            - { type: string }
+            - { type: array, items: { type: object } }
+            - { type: "null" }
+        name: { type: string }
+        tool_call_id: { type: string }
+        tool_calls:
+          type: array
+          items: { $ref: "#/components/schemas/ToolCall" }
+    ToolCall:
+      type: object
+      required: [id, type, function]
+      properties:
+        id: { type: string }
+        type: { type: string, enum: [function] }
+        function:
+          type: object
+          required: [name, arguments]
+          properties:
+            name: { type: string }
+            arguments: { type: string, description: "JSON-encoded arguments object." }
+    ToolDefinition:
+      type: object
+      required: [type, function]
+      properties:
+        type: { type: string, enum: [function] }
+        function:
+          type: object
+          required: [name]
+          properties:
+            name: { type: string }
+            description: { type: string }
+            parameters: { type: object }
+    ChatCompletionRequest:
+      type: object
+      required: [model, messages]
+      properties:
+        model: { type: string, minLength: 1 }
+        messages:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/ChatMessage" }
+        stream: { type: boolean, default: false }
+        temperature: { type: number, minimum: 0, maximum: 2 }
+        top_p: { type: number, minimum: 0, maximum: 1 }
+        max_tokens: { type: integer, minimum: 1 }
+        n: { type: integer, minimum: 1, maximum: 1 }
+        stop:
+          oneOf:
+            - { type: string }
+            - { type: array, items: { type: string } }
+        tools:
+          type: array
+          items: { $ref: "#/components/schemas/ToolDefinition" }
+        tool_choice:
+          oneOf:
+            - { type: string, enum: [auto, none, required] }
+            - { type: object }
+        response_format:
+          type: object
+        seed: { type: integer }
+        user: { type: string }
+        metadata: { type: object }
+    ChatCompletionChoice:
+      type: object
+      required: [index, message, finish_reason]
+      properties:
+        index: { type: integer }
+        message: { $ref: "#/components/schemas/ChatMessage" }
+        finish_reason:
+          type: string
+          enum: [stop, length, content-filter, tool-calls, error, other, unknown]
+    Usage:
+      type: object
+      required: [prompt_tokens, completion_tokens, total_tokens]
+      properties:
+        prompt_tokens: { type: integer, minimum: 0 }
+        completion_tokens: { type: integer, minimum: 0 }
+        total_tokens: { type: integer, minimum: 0 }
+        completion_tokens_details:
+          type: object
+          properties:
+            reasoning_tokens: { type: integer, minimum: 0 }
+        prompt_tokens_details:
+          type: object
+          properties:
+            cached_tokens: { type: integer, minimum: 0 }
+    ChatCompletion:
+      type: object
+      required: [id, object, created, model, choices]
+      properties:
+        id: { type: string }
+        object: { type: string, enum: [chat.completion] }
+        created: { type: integer }
+        model: { type: string }
+        choices:
+          type: array
+          items: { $ref: "#/components/schemas/ChatCompletionChoice" }
+        usage: { $ref: "#/components/schemas/Usage" }
+    ChatCompletionChunkDelta:
+      type: object
+      properties:
+        role: { type: string, enum: [assistant] }
+        content: { type: string }
+        tool_calls:
+          type: array
+          items: { $ref: "#/components/schemas/ToolCall" }
+    ChatCompletionChunkChoice:
+      type: object
+      required: [index, delta]
+      properties:
+        index: { type: integer }
+        delta: { $ref: "#/components/schemas/ChatCompletionChunkDelta" }
+        finish_reason:
+          oneOf:
+            - { type: "null" }
+            - { type: string, enum: [stop, length, content-filter, tool-calls, error, other, unknown] }
+    ChatCompletionChunk:
+      type: object
+      required: [id, object, created, model, choices]
+      properties:
+        id: { type: string }
+        object: { type: string, enum: [chat.completion.chunk] }
+        created: { type: integer }
+        model: { type: string }
+        choices:
+          type: array
+          items: { $ref: "#/components/schemas/ChatCompletionChunkChoice" }
+        usage: { $ref: "#/components/schemas/Usage" }
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [type, message]
+          properties:
+            type:
+              type: string
+              description: Stable error class identifier.
+            message: { type: string }
+            status: { type: integer }
+            request_id: { type: string }
+            details:
+              type: array
+              items: { type: string }

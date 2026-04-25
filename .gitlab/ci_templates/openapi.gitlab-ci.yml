@@ -1,0 +1,6 @@
+# Reusable OpenAPI lint template.
+.openapi:lint:
+  image: node:20-bookworm-slim
+  script:
+    - bash ci/scripts/setup_npm.sh
+    - bash ci/scripts/lint_openapi.sh

@@ -1,0 +1,9 @@
+# packetforge code owners
+*                                @packetforge/maintainers
+src/packetforge/gateway/         @packetforge/maintainers
+src/packetforge/provider/        @packetforge/maintainers
+src/packetforge/packet/          @packetforge/maintainers
+docs/                            @packetforge/docs
+ci/                              @packetforge/maintainers
+.gitlab-ci.yml                   @packetforge/maintainers
+.github/                         @packetforge/maintainers

@@ -1,0 +1,51 @@
+id: hello-greeting-001
+purpose: Generate a one-paragraph greeting that mentions packetforge.
+decomposition_unit: paragraph
+evidence_scope:
+  sources: []
+  exclude: []
+  max_tokens: 2000
+  allow_web: false
+constraints:
+  must:
+    - "mention 'packetforge'"
+    - "single paragraph"
+  must_not:
+    - "multiple paragraphs"
+  style_notes:
+    - "friendly tone"
+  max_output_tokens: 200
+  language: en
+output_contract:
+  format: json
+  json_schema:
+    type: object
+    additionalProperties: false
+    required: [greeting]
+    properties:
+      greeting:
+        type: string
+        minLength: 20
+        maxLength: 400
+  examples:
+    - greeting: "Hi there — welcome to packetforge!"
+acceptance_criteria:
+  criteria:
+    - id: mentions-packetforge
+      description: "Greeting mentions packetforge."
+      kind: contains
+      expected: packetforge
+    - id: length-bounds
+      description: "Greeting length is bounded."
+      kind: length
+      min_length: 20
+      max_length: 400
+  pass_threshold: 1.0
+retry_policy:
+  max_attempts: 2
+  initial_backoff_seconds: 0.0
+  retry_on_schema_failure: true
+refinement_policy:
+  enabled: false
+metadata:
+  author: examples/02

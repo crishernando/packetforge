@@ -1,0 +1,153 @@
+###############################################################################
+# packetforge — canonical CI pipeline (GitLab CI).
+#
+# All stages delegate to ci/scripts/*.sh so this YAML stays trivial. The
+# .github/workflows/ci.yml file is a faithful mirror — same scripts, same
+# artifact paths, same exit conventions.
+#
+# See docs/guides/cicd.md and docs/trades/cicd-platform.md for rationale.
+###############################################################################
+
+stages:
+  - setup
+  - lint
+  - test
+  - build
+  - publish
+
+variables:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PIP_NO_PYTHON_VERSION_WARNING: "1"
+  CI_ARTIFACTS_DIR: "./.ci-artifacts"
+  PYTHON_VERSION: "3.12"
+
+default:
+  image: python:3.12-slim
+  before_script:
+    - apt-get update -qq && apt-get install -yqq --no-install-recommends bash make git curl
+    - bash ci/scripts/setup_venv.sh
+  cache:
+    key:
+      files:
+        - pyproject.toml
+    paths:
+      - .venv/
+      - .pip-cache/
+
+###############################################################################
+# Reusable templates (.gitlab/ci_templates/*.gitlab-ci.yml)
+###############################################################################
+
+include:
+  - local: .gitlab/ci_templates/python.gitlab-ci.yml
+  - local: .gitlab/ci_templates/openapi.gitlab-ci.yml
+  - local: .gitlab/ci_templates/docs.gitlab-ci.yml
+  - local: .gitlab/ci_templates/release.gitlab-ci.yml
+
+###############################################################################
+# Stages
+###############################################################################
+
+setup:
+  stage: setup
+  script:
+    - bash ci/scripts/setup.sh
+  artifacts:
+    paths:
+      - .venv/
+    expire_in: 1 hour
+
+lint:python:
+  stage: lint
+  needs: ["setup"]
+  script:
+    - bash ci/scripts/lint_python.sh
+
+lint:openapi:
+  stage: lint
+  needs: ["setup"]
+  script:
+    - bash ci/scripts/setup_npm.sh
+    - bash ci/scripts/lint_openapi.sh
+  allow_failure: true # spectral is advisory if node not available
+
+lint:yaml:
+  stage: lint
+  needs: ["setup"]
+  script:
+    - bash ci/scripts/validate_yaml.sh
+
+test:unit:
+  stage: test
+  needs: ["setup"]
+  script:
+    - bash ci/scripts/test_unit.sh
+  artifacts:
+    when: always
+    paths:
+      - .ci-artifacts/junit.xml
+      - .ci-artifacts/coverage.xml
+    reports:
+      junit: .ci-artifacts/junit.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: .ci-artifacts/coverage.xml
+
+test:contract:
+  stage: test
+  needs: ["setup", "lint:openapi"]
+  script:
+    - bash ci/scripts/test_contract.sh
+  artifacts:
+    when: always
+    paths:
+      - .ci-artifacts/junit.xml
+
+test:provider:
+  stage: test
+  needs: ["setup"]
+  script:
+    - bash ci/scripts/test_provider.sh
+
+test:integration:
+  stage: test
+  needs: ["setup"]
+  script:
+    - bash ci/scripts/test_integration.sh
+
+test:regression:
+  stage: test
+  needs: ["setup"]
+  script:
+    - bash ci/scripts/test_regression.sh
+
+build:docs:
+  stage: build
+  needs: ["setup"]
+  script:
+    - bash ci/scripts/docs.sh
+  artifacts:
+    paths:
+      - site/
+    expire_in: 1 week
+
+build:package:
+  stage: build
+  needs: ["test:unit"]
+  script:
+    - bash ci/scripts/package.sh
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+
+publish:pages:
+  stage: publish
+  needs: ["build:docs"]
+  script:
+    - mv site public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"

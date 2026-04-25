@@ -1,0 +1,54 @@
+### packetforge gateway — REST Client (.http) examples
+### Use the VS Code "REST Client" extension. Run each `### …` block individually.
+
+@host = http://localhost:8080
+@model = gpt-5.4-mini
+@apikey = sk-packetforge-dev
+
+### Health
+GET {{host}}/healthz
+
+### List models
+GET {{host}}/v1/models
+Authorization: Bearer {{apikey}}
+
+### Chat completions — non-streaming
+POST {{host}}/v1/chat/completions
+Authorization: Bearer {{apikey}}
+Content-Type: application/json
+
+{
+  "model": "{{model}}",
+  "messages": [
+    {"role": "system", "content": "You are concise."},
+    {"role": "user", "content": "Echo: hello packetforge."}
+  ],
+  "temperature": 0.2
+}
+
+### Chat completions — streaming (SSE)
+POST {{host}}/v1/chat/completions
+Authorization: Bearer {{apikey}}
+Content-Type: application/json
+Accept: text/event-stream
+
+{
+  "model": "{{model}}",
+  "messages": [
+    {"role": "user", "content": "Stream this: one two three."}
+  ],
+  "stream": true
+}
+
+### Responses API — non-streaming
+POST {{host}}/v1/responses
+Authorization: Bearer {{apikey}}
+Content-Type: application/json
+
+{
+  "model": "{{model}}",
+  "input": "Summarise: packetforge unifies a deterministic packet model with a compatibility gateway."
+}
+
+### Prometheus metrics
+GET {{host}}/metrics

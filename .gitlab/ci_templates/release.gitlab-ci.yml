@@ -1,0 +1,7 @@
+# Reusable release template — packages and (optionally) publishes.
+.release:build:
+  script:
+    - bash ci/scripts/package.sh
+  artifacts:
+    paths:
+      - dist/

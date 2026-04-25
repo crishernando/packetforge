@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/packetforge/schemas/taskpacket.json",
+  "title": "TaskPacket",
+  "description": "Deterministic unit of LLM-produced work.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "purpose"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"
+    },
+    "purpose": {"type": "string", "minLength": 1},
+    "decomposition_unit": {
+      "type": "string",
+      "enum": ["section", "paragraph", "bullet", "function", "adr", "trade_study", "test_case", "custom"],
+      "default": "section"
+    },
+    "evidence_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sources": {"type": "array", "items": {"type": "string"}, "default": []},
+        "exclude": {"type": "array", "items": {"type": "string"}, "default": []},
+        "max_tokens": {"type": "integer", "minimum": 0, "maximum": 1000000, "default": 4000},
+        "allow_web": {"type": "boolean", "default": false}
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "must": {"type": "array", "items": {"type": "string"}, "default": []},
+        "must_not": {"type": "array", "items": {"type": "string"}, "default": []},
+        "style_notes": {"type": "array", "items": {"type": "string"}, "default": []},
+        "max_output_tokens": {"type": ["integer", "null"], "minimum": 1},
+        "language": {"type": "string", "minLength": 2, "maxLength": 8, "default": "en"}
+      }
+    },
+    "output_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "format": {"type": "string", "enum": ["json", "markdown", "text", "yaml"], "default": "json"},
+        "json_schema": {"type": "object"},
+        "examples": {"type": "array", "items": {"type": "object"}}
+      }
+    },
+    "acceptance_criteria": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "description", "kind"],
+            "properties": {
+              "id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{0,63}$"},
+              "description": {"type": "string"},
+              "kind": {"type": "string", "enum": ["schema", "regex", "length", "contains", "not_contains", "custom"]},
+              "pattern": {"type": ["string", "null"]},
+              "min_length": {"type": ["integer", "null"], "minimum": 0},
+              "max_length": {"type": ["integer", "null"], "minimum": 0},
+              "expected": {}
+            }
+          }
+        },
+        "pass_threshold": {"type": "number", "minimum": 0, "maximum": 1, "default": 1.0}
+      }
+    },
+    "retry_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_attempts": {"type": "integer", "minimum": 1, "maximum": 20, "default": 3},
+        "initial_backoff_seconds": {"type": "number", "minimum": 0, "default": 0.5},
+        "backoff_multiplier": {"type": "number", "minimum": 1.0, "default": 2.0},
+        "retry_on_schema_failure": {"type": "boolean", "default": true},
+        "retry_on_acceptance_failure": {"type": "boolean", "default": false}
+      }
+    },
+    "refinement_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {"type": "boolean", "default": false},
+        "max_iterations": {"type": "integer", "minimum": 0, "maximum": 10, "default": 2},
+        "grader_model": {"type": ["string", "null"]},
+        "min_score": {"type": "number", "minimum": 0, "maximum": 1, "default": 0.8},
+        "enrichment_strategy": {"type": "string", "enum": ["critique", "diff", "rubric"], "default": "critique"}
+      }
+    },
+    "metadata": {"type": "object"}
+  }
+}

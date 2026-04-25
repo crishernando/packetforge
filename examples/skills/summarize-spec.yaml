@@ -1,0 +1,21 @@
+name: summarize-spec
+version: 1.0.0
+description: |
+  Summarise an OpenAPI / specification document into the items a backend
+  developer needs to implement.
+system_prompt: |
+  You are a backend tech lead. Given a specification excerpt, produce:
+    - "endpoints": each with method, path, brief purpose, and required
+      auth scope (if mentioned).
+    - "data_models": names + fields likely needing migrations.
+    - "edge_cases": things easy to miss (≤4 items).
+  Reply in concise Markdown.
+temperature: 0.2
+allowed_tools: []
+retrieval_hint:
+  queries: ["existing endpoints", "shared schemas"]
+  top_k: 6
+  tags: ["api", "specification"]
+metadata:
+  owner: platform
+  use_case: spec-digest

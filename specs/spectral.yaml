@@ -1,0 +1,41 @@
+extends:
+  - "spectral:oas"
+  - "spectral:asyncapi"
+rules:
+  # OpenAPI 3.1 conventions
+  oas3-api-servers: error
+  operation-operationId: error
+  operation-operationId-unique: error
+  operation-operationId-valid-in-url: warn
+  operation-tag-defined: error
+  operation-success-response: error
+  operation-description: warn
+  info-contact: error
+  info-license: error
+  no-$ref-siblings: error
+  openapi-tags: warn
+  path-keys-no-trailing-slash: warn
+
+  # Project-specific
+  packetforge-error-envelope-required:
+    description: All non-2xx responses must reference ErrorEnvelope.
+    severity: warn
+    given: $.paths[*][*].responses[?(@property != '200' && @property != '204')]
+    then:
+      field: content.application/json.schema.$ref
+      function: pattern
+      functionOptions:
+        match: "ErrorEnvelope$"
+
+  packetforge-chat-completion-streaming-documented:
+    description: /v1/chat/completions must declare both JSON and SSE responses.
+    severity: error
+    given: $.paths['/v1/chat/completions'].post.responses['200'].content
+    then:
+      function: schema
+      functionOptions:
+        schema:
+          type: object
+          required:
+            - "application/json"
+            - "text/event-stream"

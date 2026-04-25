@@ -1,0 +1,59 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "_comment": "Drop into ~/.config/opencode/opencode.json. Two providers point at the SAME packetforge gateway: one via the OpenAI-compatible chat-completions surface, one via the Responses surface. Choose with the model dropdown.",
+
+  "provider": {
+    "packetforge-chat": {
+      "name": "packetforge (chat-completions)",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "http://localhost:8080/v1",
+        "apiKey": "{env:PACKETFORGE_API_KEY}",
+        "headers": {
+          "x-packetforge-client": "opencode-chat",
+          "x-packetforge-skill": "code-review"
+        }
+      },
+      "models": {
+        "gpt-5.4-mini": {
+          "name": "GPT-5.4-mini (chat)",
+          "limit": {
+            "context": 128000,
+            "output": 8192
+          }
+        },
+        "packetforge-mini": {
+          "name": "packetforge-mini (chat alias)",
+          "limit": {
+            "context": 64000,
+            "output": 4096
+          }
+        }
+      }
+    },
+
+    "packetforge-responses": {
+      "name": "packetforge (responses)",
+      "npm": "@ai-sdk/openai",
+      "options": {
+        "baseURL": "http://localhost:8080/v1",
+        "apiKey": "{env:PACKETFORGE_API_KEY}",
+        "headers": {
+          "x-packetforge-client": "opencode-responses"
+        }
+      },
+      "models": {
+        "gpt-5.4-mini": {
+          "name": "GPT-5.4-mini (responses)",
+          "limit": {
+            "context": 128000,
+            "output": 8192
+          }
+        }
+      }
+    }
+  },
+
+  "defaultProvider": "packetforge-chat",
+  "defaultModel": "gpt-5.4-mini"
+}

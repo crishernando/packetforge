@@ -1,0 +1,99 @@
+# Default profile: gateway + mock internal endpoint.
+# Observability profile: + otel-collector + Tempo + Prometheus + Grafana.
+#
+#   docker compose up                              # default
+#   docker compose --profile observability up      # full stack
+#
+# After the observability profile starts:
+#   - Grafana:    http://localhost:3000 (admin/admin) — "packetforge overview" dashboard pre-provisioned
+#   - Prometheus: http://localhost:9091
+#   - Gateway:    http://localhost:8080
+#   - Mock:       http://localhost:9090
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile.gateway
+    ports: ["8080:8080"]
+    environment:
+      PACKETFORGE_INTERNAL_ENDPOINT: "http://mock:9090/infer"
+      PACKETFORGE_LOG_LEVEL: "info"
+      OTEL_EXPORTER_OTLP_ENDPOINT: "http://otel-collector:4318"
+      OTEL_SERVICE_NAME: "packetforge-gateway"
+    depends_on:
+      mock:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    networks: [pf]
+
+  mock:
+    build:
+      context: .
+      dockerfile: Dockerfile.mock-endpoint
+    ports: ["9090:9090"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9090/healthz')"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    networks: [pf]
+
+  # ------------------ observability profile ------------------
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.96.0
+    profiles: ["observability"]
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./docker/otel/config.yaml:/etc/otelcol/config.yaml:ro
+    ports:
+      - "4317:4317"  # OTLP gRPC
+      - "4318:4318"  # OTLP HTTP
+      - "8889:8889"  # Prometheus exporter
+    networks: [pf]
+
+  tempo:
+    image: grafana/tempo:2.4.1
+    profiles: ["observability"]
+    command: ["-config.file=/etc/tempo.yaml"]
+    volumes:
+      - ./docker/tempo/tempo.yaml:/etc/tempo.yaml:ro
+    ports:
+      - "3200:3200"
+    networks: [pf]
+
+  prometheus:
+    image: prom/prometheus:v2.51.0
+    profiles: ["observability"]
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+    volumes:
+      - ./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9091:9090"
+    networks: [pf]
+
+  grafana:
+    image: grafana/grafana:10.4.2
+    profiles: ["observability"]
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+    volumes:
+      - ./docker/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./docker/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3000:3000"
+    depends_on: [prometheus, tempo]
+    networks: [pf]
+
+networks:
+  pf:
+    driver: bridge
