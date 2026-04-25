@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="configuring-mtls-auth_{context}"]
+= Configuring mTLS auth
+
+This procedure enables mutual TLS on the gateway listener.
+
+== Prerequisites
+
+* A server certificate is available
+* A client CA bundle is provided
+
+== Procedure
+
+. Set `PACKETFORGE_AUTH_MODE=mtls`.
+. Set `PACKETFORGE_TLS_CA_BUNDLE=/etc/ssl/clients.pem`.
+
+
+== Verification
+
+. Restart the gateway.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

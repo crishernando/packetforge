@@ -1,0 +1,11 @@
+:_mod-docs-content-type: ASSEMBLY
+[id="authoring-task-packets_{context}"]
+= Authoring task packets
+
+:context: packets
+
+This assembly walks through writing, validating, and running a TaskPacket.
+
+include::../modules/concepts/con-taskpacket-architecture.adoc[leveloffset=+1]
+include::../modules/procedures/proc-authoring-a-task-packet.adoc[leveloffset=+1]
+include::../modules/procedures/proc-running-a-packet-with-mock-adapter.adoc[leveloffset=+1]

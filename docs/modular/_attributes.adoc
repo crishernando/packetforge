@@ -1,0 +1,4 @@
+// Common attributes for the packetforge modular docs corpus.
+:product-name: packetforge
+:gateway-port: 8080
+:repo-url: https://github.com/crishernando/packetforge

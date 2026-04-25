@@ -1,0 +1,3 @@
+// snippet: prerequisites-docker
+* docker engine is running.
+* docker compose v2 is available.

@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="running-a-packet-with-litellm_{context}"]
+= Running a packet with litellm
+
+This procedure runs a packet via the litellm adapter.
+
+== Prerequisites
+
+* litellm is installed
+* An API key is exported
+
+== Procedure
+
+. Set `OPENAI_API_KEY=<key>`.
+. Run `packetforge packet run <packet.yaml> --adapter litellm`.
+
+
+== Verification
+
+. Verify the verdict block.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

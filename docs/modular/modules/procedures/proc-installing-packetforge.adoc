@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="installing-packetforge_{context}"]
+= Installing packetforge
+
+This procedure installs packetforge into a Python 3.11+ environment via pip.
+
+== Prerequisites
+
+* Python 3.11 or newer is installed
+* pip is available on the PATH
+
+== Procedure
+
+. Create a virtual environment.
+. Install packetforge with `pip install -e ".[dev]"`.
+
+
+== Verification
+
+. Run `packetforge --version`.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

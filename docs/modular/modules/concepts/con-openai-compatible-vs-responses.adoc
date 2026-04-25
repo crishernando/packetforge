@@ -1,0 +1,7 @@
+:_mod-docs-content-type: CONCEPT
+[id="openai-compatible-vs-responses_{context}"]
+= OpenAI-compatible versus responses
+
+The packetforge gateway exposes both `/v1/chat/completions` and `/v1/responses`.
+
+Chat completions match the @ai-sdk/openai-compatible client; responses match @ai-sdk/openai.

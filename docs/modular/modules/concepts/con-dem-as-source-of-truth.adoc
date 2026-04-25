@@ -1,0 +1,7 @@
+:_mod-docs-content-type: CONCEPT
+[id="dem-as-source-of-truth_{context}"]
+= DEM as source of truth
+
+The Deterministic Engineering Model is the single authoritative store for requirements, components, interfaces, and traceability.
+
+All gates, generators, and impact analyses read from the DEM.

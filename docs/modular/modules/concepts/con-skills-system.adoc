@@ -1,0 +1,7 @@
+:_mod-docs-content-type: CONCEPT
+[id="skills-system_{context}"]
+= Skills system
+
+Skills are reusable capability modules that an agent or packet can request by name.
+
+Each skill is a small directory containing a manifest, prompts, and optional tools.

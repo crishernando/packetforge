@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="running-the-mock-gateway_{context}"]
+= Running the mock gateway
+
+This procedure starts the in-process mock gateway for offline testing.
+
+== Prerequisites
+
+* packetforge is installed
+* Port 8080 is free
+
+== Procedure
+
+. Run `packetforge mock serve --port 8080`.
+. Open `http://localhost:8080/v1/models` in another shell.
+
+
+== Verification
+
+. Confirm a JSON response listing the mock model.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

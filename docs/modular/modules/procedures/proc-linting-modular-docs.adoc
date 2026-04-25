@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="linting-modular-docs_{context}"]
+= Linting modular docs
+
+This procedure runs the modular docs linter on the corpus.
+
+== Prerequisites
+
+* packetforge is installed
+* The modular docs corpus exists
+
+== Procedure
+
+. Run `packetforge docs lint docs/modular/`.
+. Inspect the report.
+
+
+== Verification
+
+. Confirm zero violations.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

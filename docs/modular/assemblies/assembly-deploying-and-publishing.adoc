@@ -1,0 +1,12 @@
+:_mod-docs-content-type: ASSEMBLY
+[id="deploying-and-publishing_{context}"]
+= Deploying and publishing
+
+:context: deploy
+
+This assembly walks deployment via docker compose and publishing docs to Pages.
+
+include::../modules/procedures/proc-deploying-with-docker-compose.adoc[leveloffset=+1]
+include::../modules/procedures/proc-enabling-the-observability-profile.adoc[leveloffset=+1]
+include::../modules/procedures/proc-publishing-docs-to-pages.adoc[leveloffset=+1]
+include::../modules/procedures/proc-mirroring-to-gitlab.adoc[leveloffset=+1]

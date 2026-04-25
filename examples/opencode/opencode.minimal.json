@@ -1,0 +1,58 @@
+{
+  "agents": {
+    "build": {
+      "budget": {
+        "compaction_threshold_tokens": 96000,
+        "max_input_tokens": 128000,
+        "max_output_tokens": 8192,
+        "reserve_tokens": 4096
+      },
+      "model": {
+        "name": "claude-sonnet-4",
+        "provider": "packetforge",
+        "temperature": 0.2,
+        "top_p": 1.0
+      },
+      "role": "build",
+      "system_prompt_path": null,
+      "tools": ["read", "edit", "bash", "grep"]
+    },
+    "plan": {
+      "budget": {
+        "compaction_threshold_tokens": 96000,
+        "max_input_tokens": 128000,
+        "max_output_tokens": 4096,
+        "reserve_tokens": 4096
+      },
+      "model": {
+        "name": "claude-opus-4",
+        "provider": "packetforge",
+        "temperature": 0.4,
+        "top_p": 1.0
+      },
+      "role": "plan",
+      "system_prompt_path": null,
+      "tools": ["read", "grep"]
+    },
+    "reviewer": {
+      "budget": {
+        "compaction_threshold_tokens": 96000,
+        "max_input_tokens": 128000,
+        "max_output_tokens": 4096,
+        "reserve_tokens": 4096
+      },
+      "model": {
+        "name": "claude-sonnet-4",
+        "provider": "packetforge",
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "role": "reviewer",
+      "system_prompt_path": null,
+      "tools": ["read", "grep"]
+    }
+  },
+  "observability": {},
+  "provider": null,
+  "schema": "1"
+}

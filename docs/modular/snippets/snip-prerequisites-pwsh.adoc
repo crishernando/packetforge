@@ -1,0 +1,3 @@
+// snippet: prerequisites-pwsh
+* PowerShell 7 or newer is installed.
+* Execution policy permits scripts.

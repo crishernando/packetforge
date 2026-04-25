@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="running-a-packet-with-mock-adapter_{context}"]
+= Running a packet with mock adapter
+
+This procedure runs a packet through the in-memory mock adapter.
+
+== Prerequisites
+
+* A packet YAML exists
+* packetforge is installed
+
+== Procedure
+
+. Run `packetforge packet run <packet.yaml> --adapter mock`.
+. Inspect the printed verdict.
+
+
+== Verification
+
+. Confirm exit code is zero.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

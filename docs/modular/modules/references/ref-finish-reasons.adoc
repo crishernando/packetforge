@@ -1,0 +1,13 @@
+:_mod-docs-content-type: REFERENCE
+[id="finish-reasons_{context}"]
+= Finish reasons
+
+This reference enumerates the gateway finish reasons.
+
+|===
+| Reason | Meaning
+| `stop` | Natural stop.
+| `length` | Hit max tokens.
+| `tool_calls` | Tool call requested.
+| `content_filter` | Filter triggered.
+|===

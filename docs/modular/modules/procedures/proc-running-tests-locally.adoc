@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="running-tests-locally_{context}"]
+= Running tests locally
+
+This procedure runs the full pytest suite locally.
+
+== Prerequisites
+
+* Dev dependencies are installed
+* Repository root is the working directory
+
+== Procedure
+
+. Run `pytest -q`.
+. Confirm zero failures.
+
+
+== Verification
+
+. Inspect coverage in `.ci-artifacts/`.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

@@ -1,0 +1,7 @@
+:_mod-docs-content-type: CONCEPT
+[id="modular-documentation_{context}"]
+= Modular documentation
+
+Modular documentation organises content into small, self-contained modules and combines them into assemblies that match a single user story.
+
+Modules are concept, procedure, or reference; snippets are reusable text fragments.

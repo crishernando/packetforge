@@ -1,0 +1,11 @@
+:_mod-docs-content-type: ASSEMBLY
+[id="running-tests_{context}"]
+= Running tests
+
+:context: tests
+
+This assembly covers running tests locally, in VS Code, and on Windows.
+
+include::../modules/procedures/proc-running-tests-locally.adoc[leveloffset=+1]
+include::../modules/procedures/proc-running-tests-via-vscode.adoc[leveloffset=+1]
+include::../modules/procedures/proc-running-tests-on-windows.adoc[leveloffset=+1]

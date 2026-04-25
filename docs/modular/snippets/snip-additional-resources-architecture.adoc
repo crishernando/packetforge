@@ -1,0 +1,3 @@
+// snippet: additional-resources-architecture
+* xref:taskpacket-architecture[TaskPacket architecture]
+* xref:iso-42010-viewpoints[ISO 42010 viewpoints]

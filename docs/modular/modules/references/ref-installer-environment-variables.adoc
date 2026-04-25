@@ -1,0 +1,12 @@
+:_mod-docs-content-type: REFERENCE
+[id="installer-environment-variables_{context}"]
+= Installer environment variables
+
+This reference lists environment variables that influence the home-anchor installer.
+
+|===
+| Variable | Default | Purpose
+| APP_HOME | $HOME/.packetforge | Anchor root.
+| INSTALL_MODE | auto | link, copy, or auto.
+| CIMode | (unset) | Skip PATH and prompts in CI.
+|===

@@ -1,0 +1,12 @@
+:_mod-docs-content-type: REFERENCE
+[id="task-packet-schema_{context}"]
+= TaskPacket schema
+
+This reference describes the TaskPacket JSON Schema.
+
+|===
+| Field | Type | Description
+| `id` | string | Stable packet identifier.
+| `acceptance` | object | Acceptance criteria block.
+| `output_contract` | object | JSON Schema for output.
+|===

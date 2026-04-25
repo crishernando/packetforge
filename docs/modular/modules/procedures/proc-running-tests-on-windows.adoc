@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="running-tests-on-windows_{context}"]
+= Running tests on Windows
+
+This procedure runs tests on Windows using PowerShell-only entry points.
+
+== Prerequisites
+
+* PowerShell 7+ is installed
+* The packetforge venv is active
+
+== Procedure
+
+. Run `pwsh ci/scripts/test_unit.ps1`.
+. Confirm zero failures.
+
+
+== Verification
+
+. Inspect `.ci-artifacts\junit.xml`.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

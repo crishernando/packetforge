@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="deploying-with-docker-compose_{context}"]
+= Deploying with docker compose
+
+This procedure brings up the gateway via docker compose.
+
+== Prerequisites
+
+* docker is installed
+* docker compose v2 is available
+
+== Procedure
+
+. Run `bash ci/scripts/compose_up.sh`.
+. Open `http://localhost:8080/v1/models`.
+
+
+== Verification
+
+. Tear down with `bash ci/scripts/compose_down.sh`.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

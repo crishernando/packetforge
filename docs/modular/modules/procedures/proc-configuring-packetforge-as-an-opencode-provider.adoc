@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="configuring-packetforge-as-an-opencode-provider_{context}"]
+= Configuring packetforge as an OpenCode provider
+
+This procedure points an OpenCode workspace at the packetforge gateway.
+
+== Prerequisites
+
+* packetforge gateway is reachable
+* An OpenCode project is initialised
+
+== Procedure
+
+. Run `packetforge opencode init --project`.
+. Edit `opencode.json` to add the gateway provider.
+
+
+== Verification
+
+. Run `packetforge opencode validate`.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

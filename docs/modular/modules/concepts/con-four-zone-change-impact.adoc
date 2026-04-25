@@ -1,0 +1,7 @@
+:_mod-docs-content-type: CONCEPT
+[id="four-zone-change-impact_{context}"]
+= Four-zone change impact
+
+Change impact is partitioned into Zone 0 through Zone 3 to bound blast radius.
+
+Zone 0 is purely textual, Zone 3 is structural and forces a full revalidation.

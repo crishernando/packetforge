@@ -1,0 +1,11 @@
+:_mod-docs-content-type: REFERENCE
+[id="stream-events_{context}"]
+= Stream events
+
+This reference lists every server-sent event the gateway emits.
+
+|===
+| Event | Payload
+| `delta` | partial text or tool-call chunk
+| `finish` | finish reason + token counts
+|===

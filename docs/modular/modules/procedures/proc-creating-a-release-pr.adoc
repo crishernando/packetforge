@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="creating-a-release-pr_{context}"]
+= Creating a release PR
+
+This procedure opens a release pull request from `dev` to `main`.
+
+== Prerequisites
+
+* All required checks are green on dev
+* CHANGELOG.md is updated
+
+== Procedure
+
+. Bump the version in `pyproject.toml`.
+. Open a PR titled `release: vX.Y.Z`.
+
+
+== Verification
+
+. Verify all required gates pass.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

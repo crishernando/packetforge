@@ -1,0 +1,11 @@
+:_mod-docs-content-type: REFERENCE
+[id="prompt-content-parts_{context}"]
+= Prompt content parts
+
+This reference describes the prompt content part shapes.
+
+|===
+| Part | Fields
+| `text` | `type`, `text`
+| `image_url` | `type`, `image_url`
+|===

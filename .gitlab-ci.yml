@@ -14,6 +14,7 @@ stages:
   - test
   - build
   - publish
+  - preview
 
 variables:
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
@@ -151,3 +152,74 @@ publish:pages:
       - public
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
+
+###############################################################################
+# Merge Request preview pipelines (mirrors .github/workflows/preview.yml).
+# All preview:* jobs run only on MR events; build a /preview/mr-${IID}/ site
+# and publish a sticky comment summary. See docs/guides/preview-pipelines.md.
+###############################################################################
+
+.preview-mr-rules: &preview_mr_rules
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+preview:lint-modular-docs:
+  stage: preview
+  needs: ["setup"]
+  script:
+    - bash ci/scripts/lint_modular_docs.sh docs/modular/
+  <<: *preview_mr_rules
+
+preview:test-unit:
+  stage: preview
+  needs: ["setup"]
+  script:
+    - bash ci/scripts/test_unit.sh
+  artifacts:
+    when: always
+    paths:
+      - .ci-artifacts/junit.xml
+  <<: *preview_mr_rules
+
+preview:test-modular-docs:
+  stage: preview
+  needs: ["setup"]
+  script:
+    - bash ci/scripts/test_modular_docs.sh
+  <<: *preview_mr_rules
+
+preview:test-opencode:
+  stage: preview
+  needs: ["setup"]
+  script:
+    - bash ci/scripts/test_opencode.sh
+  <<: *preview_mr_rules
+
+preview:test-install:
+  stage: preview
+  needs: ["setup"]
+  script:
+    - bash ci/scripts/test_install.sh
+  <<: *preview_mr_rules
+
+preview:docs-build:
+  stage: preview
+  needs: ["setup"]
+  variables:
+    PAGES_PREFIX: "/preview/mr-${CI_MERGE_REQUEST_IID}/"
+  script:
+    - bash ci/scripts/docs.sh
+  artifacts:
+    paths:
+      - site/
+    expire_in: 1 week
+  <<: *preview_mr_rules
+
+preview:summary:
+  stage: preview
+  needs: ["preview:docs-build", "preview:test-unit", "preview:test-modular-docs", "preview:test-opencode", "preview:test-install", "preview:lint-modular-docs"]
+  variables:
+    PAGES_PREFIX: "/preview/mr-${CI_MERGE_REQUEST_IID}/"
+  script:
+    - bash ci/scripts/preview_summary.sh
+  <<: *preview_mr_rules

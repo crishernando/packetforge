@@ -1,0 +1,12 @@
+:_mod-docs-content-type: ASSEMBLY
+[id="tuning-and-observing-opencode-agents_{context}"]
+= Tuning and observing OpenCode agents
+
+:context: obs
+
+This assembly walks the closed-loop tuning workflow: run, observe, recommend, apply.
+
+include::../modules/concepts/con-closed-loop-observability.adoc[leveloffset=+1]
+include::../modules/procedures/proc-enabling-the-observability-sidecar.adoc[leveloffset=+1]
+include::../modules/procedures/proc-running-an-ab-comparison.adoc[leveloffset=+1]
+include::../modules/procedures/proc-applying-tuning-recommendations.adoc[leveloffset=+1]

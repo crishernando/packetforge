@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="creating-a-skill_{context}"]
+= Creating a skill
+
+This procedure scaffolds a new skill directory.
+
+== Prerequisites
+
+* packetforge is installed
+* A target directory is chosen
+
+== Procedure
+
+. Run `packetforge skills new <name>`.
+. Edit `manifest.yaml` to set the description.
+
+
+== Verification
+
+. Run `packetforge skills validate`.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

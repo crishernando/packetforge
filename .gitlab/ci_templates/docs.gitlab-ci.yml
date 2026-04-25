@@ -4,4 +4,37 @@
     - bash ci/scripts/docs.sh
   artifacts:
     paths:
-      - site/
+      - .ci-artifacts/site/
+
+# GitLab Pages deploy. Manual on main (production), automatic on dev under
+# /staging/ subpath via PAGES_PREFIX env var honored by ci/scripts/docs.sh.
+pages:
+  stage: publish
+  needs: ["setup"]
+  script:
+    - bash ci/scripts/docs.sh
+    - rm -rf public
+    - mv .ci-artifacts/site public
+  artifacts:
+    paths:
+      - public
+    expire_in: 30 days
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      when: manual
+    - if: $CI_COMMIT_BRANCH == "dev"
+      variables:
+        PAGES_PREFIX: "/staging/"
+
+pages:preview:
+  stage: build
+  needs: ["setup"]
+  script:
+    - export PAGES_PREFIX="/preview/mr-${CI_MERGE_REQUEST_IID}/"
+    - bash ci/scripts/docs.sh
+  artifacts:
+    paths:
+      - .ci-artifacts/site/
+    expire_in: 7 days
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"

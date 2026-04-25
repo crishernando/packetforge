@@ -1,0 +1,7 @@
+:_mod-docs-content-type: CONCEPT
+[id="closed-loop-observability_{context}"]
+= Closed loop observability
+
+Closed-loop observability captures per-agent metrics and feeds them back into tuning recommendations.
+
+Tokens-per-turn, tool-call failure rate, and step-distribution drive concrete config diffs.

@@ -1,0 +1,7 @@
+:_mod-docs-content-type: CONCEPT
+[id="home-anchored-install_{context}"]
+= Home-anchored install
+
+A home-anchored install creates a stable launcher path under the user's home directory.
+
+Scripts and PATH entries point at this path so the install location can move freely.

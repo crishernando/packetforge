@@ -1,0 +1,22 @@
+:_mod-docs-content-type: ASSEMBLY
+[id="concept-index_{context}"]
+= Concept index
+
+:context: conindex
+
+This assembly aggregates every concept module so each is reachable from at least one assembly.
+
+include::../modules/concepts/con-bounded-refinement-loop.adoc[leveloffset=+1]
+include::../modules/concepts/con-closed-loop-observability.adoc[leveloffset=+1]
+include::../modules/concepts/con-context-budget-and-compaction.adoc[leveloffset=+1]
+include::../modules/concepts/con-cross-platform-shell-parity.adoc[leveloffset=+1]
+include::../modules/concepts/con-dem-as-source-of-truth.adoc[leveloffset=+1]
+include::../modules/concepts/con-four-zone-change-impact.adoc[leveloffset=+1]
+include::../modules/concepts/con-home-anchored-install.adoc[leveloffset=+1]
+include::../modules/concepts/con-iso-42010-viewpoints.adoc[leveloffset=+1]
+include::../modules/concepts/con-modular-documentation.adoc[leveloffset=+1]
+include::../modules/concepts/con-openai-compatible-vs-responses.adoc[leveloffset=+1]
+include::../modules/concepts/con-opencode-agent-primitives.adoc[leveloffset=+1]
+include::../modules/concepts/con-per-agent-tuning.adoc[leveloffset=+1]
+include::../modules/concepts/con-skills-system.adoc[leveloffset=+1]
+include::../modules/concepts/con-taskpacket-architecture.adoc[leveloffset=+1]

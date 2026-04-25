@@ -1,0 +1,12 @@
+:_mod-docs-content-type: REFERENCE
+[id="skill-schema_{context}"]
+= Skill schema
+
+This reference describes the skill manifest schema.
+
+|===
+| Field | Type
+| `name` | string
+| `description` | string
+| `entrypoint` | string
+|===

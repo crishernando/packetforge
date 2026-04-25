@@ -1,0 +1,7 @@
+:_mod-docs-content-type: CONCEPT
+[id="cross-platform-shell-parity_{context}"]
+= Cross-platform shell parity
+
+Every shell script ships in both bash and PowerShell forms with the same exit conventions.
+
+Parity is enforced by `validate_parity.sh` in CI.

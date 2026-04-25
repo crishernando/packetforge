@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="authoring-a-task-packet_{context}"]
+= Authoring a task packet
+
+This procedure creates a new TaskPacket YAML file.
+
+== Prerequisites
+
+* packetforge is installed
+* An output schema exists
+
+== Procedure
+
+. Copy the template from `examples/`.
+. Edit the acceptance criteria.
+
+
+== Verification
+
+. Run `packetforge packet validate <path>`.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

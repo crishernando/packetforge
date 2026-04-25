@@ -1,0 +1,12 @@
+:_mod-docs-content-type: REFERENCE
+[id="vscode-tasks_{context}"]
+= VS Code tasks
+
+This reference lists the VS Code tasks available in the workspace.
+
+|===
+| Task | Script
+| test:unit | `ci/scripts/test_unit.sh`
+| docs:build | `ci/scripts/docs.sh`
+| install:home-anchor | `scripts/install/install.sh`
+|===

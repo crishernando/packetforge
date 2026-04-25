@@ -1,0 +1,14 @@
+:_mod-docs-content-type: REFERENCE
+[id="ci-stages_{context}"]
+= CI stages
+
+This reference lists the CI stages and their script entry points.
+
+|===
+| Stage | Entry point
+| setup | `ci/scripts/setup.sh`
+| lint | `ci/scripts/lint.sh`
+| test | `ci/scripts/test_all.sh`
+| build | `ci/scripts/package.sh`
+| publish | `ci/scripts/docs.sh`
+|===

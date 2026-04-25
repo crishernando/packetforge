@@ -1,0 +1,13 @@
+:_mod-docs-content-type: REFERENCE
+[id="opencode-agent-parameters_{context}"]
+= OpenCode agent parameters
+
+This reference lists every tunable parameter for an OpenCode agent.
+
+|===
+| Parameter | Range | Default
+| temperature | 0.0..2.0 | 1.0
+| top_p | 0.0..1.0 | 1.0
+| max_steps | 1..100 | 20
+| reasoning_effort | low/medium/high | medium
+|===

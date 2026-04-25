@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="mirroring-to-gitlab_{context}"]
+= Mirroring to GitLab
+
+This procedure mirrors the GitHub repository to a GitLab project.
+
+== Prerequisites
+
+* A GitLab project exists
+* A push token is configured
+
+== Procedure
+
+. Add a `gitlab` remote with `git remote add gitlab <url>`.
+. Push with `git push gitlab --mirror`.
+
+
+== Verification
+
+. Verify the GitLab CI pipeline runs.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

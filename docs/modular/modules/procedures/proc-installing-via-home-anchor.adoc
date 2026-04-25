@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="installing-via-home-anchor_{context}"]
+= Installing via home anchor
+
+This procedure installs packetforge into a stable home-anchored path.
+
+== Prerequisites
+
+* Bash or PowerShell 7 is available
+* The repository is cloned
+
+== Procedure
+
+. Run `bash scripts/install/install.sh` (or `pwsh scripts/install/install.ps1`).
+. Run `~/.packetforge/run.sh --version`.
+
+
+== Verification
+
+. Confirm the version string is printed.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

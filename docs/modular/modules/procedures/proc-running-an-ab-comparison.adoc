@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="running-an-ab-comparison_{context}"]
+= Running an A/B comparison
+
+This procedure compares two agent configurations over a corpus.
+
+== Prerequisites
+
+* Two opencode.json files exist
+* A corpus directory is prepared
+
+== Procedure
+
+. Run `packetforge opencode ab <a.json> <b.json> --corpus <dir>`.
+. Inspect the markdown report.
+
+
+== Verification
+
+. Confirm statistical markers.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

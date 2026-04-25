@@ -1,0 +1,29 @@
+:_mod-docs-content-type: REFERENCE
+[id="modular-doc-rules_{context}"]
+= Modular doc rules
+
+This reference lists every MOD### rule the linter enforces.
+
+|===
+| Rule | Summary
+| MOD001 | File prefix or content-type attribute.
+| MOD002 | ID anchors filename + context.
+| MOD003 | Exactly one H1.
+| MOD004 | Sentence-case titles.
+| MOD005 | Procedure titles use a gerund.
+| MOD006 | Concept and reference titles are noun phrases.
+| MOD007 | Allowed procedure section headings only.
+| MOD008 | Procedure has at least one step.
+| MOD009 | Prerequisites use parallel bullets.
+| MOD010 | No module nesting.
+| MOD011 | Snippets have no H1 or ID.
+| MOD012 | Assembly defines context before include.
+| MOD013 | Use xref form for cross-references.
+| MOD014 | No discrete tags.
+| MOD015 | No Limitations heading.
+| MOD016 | Nested assemblies save and restore context.
+| MOD017 | Admonitions limited to NOTE IMPORTANT WARNING.
+| MOD018 | Module is standalone-renderable.
+| MOD019 | No duplicate IDs across the corpus.
+| MOD020 | Files live under modules assemblies snippets.
+|===
