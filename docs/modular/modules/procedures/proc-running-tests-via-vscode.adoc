@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="running-tests-via-vscode_{context}"]
+= Running tests via VS Code
+
+This procedure runs tests through the VS Code task runner.
+
+== Prerequisites
+
+* VS Code is installed
+* The packetforge workspace is open
+
+== Procedure
+
+. Open the command palette.
+. Choose `Tasks: Run Task -> test:unit`.
+
+
+== Verification
+
+. Confirm the integrated terminal shows green.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

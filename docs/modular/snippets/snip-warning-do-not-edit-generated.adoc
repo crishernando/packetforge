@@ -1,0 +1,2 @@
+// snippet: warning-do-not-edit-generated
+WARNING: Do not edit generated files; regenerate via `packetforge schemas export`.

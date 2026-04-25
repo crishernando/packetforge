@@ -1,0 +1,11 @@
+:_mod-docs-content-type: ASSEMBLY
+[id="getting-started_{context}"]
+= Getting started
+
+:context: getting-started
+
+This assembly walks a new contributor from clone to first running gateway, covering both pip and home-anchor install paths.
+
+include::../modules/procedures/proc-installing-packetforge.adoc[leveloffset=+1]
+include::../modules/procedures/proc-installing-via-home-anchor.adoc[leveloffset=+1]
+include::../modules/procedures/proc-running-the-mock-gateway.adoc[leveloffset=+1]

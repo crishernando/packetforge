@@ -1,0 +1,2 @@
+// snippet: additional-resources-cli
+* xref:cli-commands[CLI commands reference]

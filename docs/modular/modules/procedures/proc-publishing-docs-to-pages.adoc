@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="publishing-docs-to-pages_{context}"]
+= Publishing docs to pages
+
+This procedure publishes the docs site to GitHub Pages and GitLab Pages.
+
+== Prerequisites
+
+* The pages workflow is enabled in repo settings
+* A `gh-pages` branch exists
+
+== Procedure
+
+. Push to `main`.
+. Wait for the Pages workflow to complete.
+
+
+== Verification
+
+. Open the deployed URL.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

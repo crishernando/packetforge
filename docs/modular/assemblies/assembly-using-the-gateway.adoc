@@ -1,0 +1,11 @@
+:_mod-docs-content-type: ASSEMBLY
+[id="using-the-gateway_{context}"]
+= Using the gateway
+
+:context: gateway
+
+This assembly covers running and querying the gateway end to end.
+
+include::../modules/procedures/proc-running-the-mock-gateway.adoc[leveloffset=+1]
+include::../modules/procedures/proc-running-a-packet-with-mock-adapter.adoc[leveloffset=+1]
+include::../modules/procedures/proc-running-a-packet-with-litellm.adoc[leveloffset=+1]

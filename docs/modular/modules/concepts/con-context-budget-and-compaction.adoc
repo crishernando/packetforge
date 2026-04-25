@@ -1,0 +1,7 @@
+:_mod-docs-content-type: CONCEPT
+[id="context-budget-and-compaction_{context}"]
+= Context budget and compaction
+
+Context budget bounds the prompt size and reserves headroom for output and compaction.
+
+Reserved tokens never participate in the rolling history.

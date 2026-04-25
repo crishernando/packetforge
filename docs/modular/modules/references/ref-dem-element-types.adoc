@@ -1,0 +1,12 @@
+:_mod-docs-content-type: REFERENCE
+[id="dem-element-types_{context}"]
+= DEM element types
+
+This reference lists the element types in the Deterministic Engineering Model.
+
+|===
+| Type | Description
+| `Requirement` | Stakeholder requirement.
+| `Component` | Functional or physical component.
+| `Interface` | Connection between components.
+|===

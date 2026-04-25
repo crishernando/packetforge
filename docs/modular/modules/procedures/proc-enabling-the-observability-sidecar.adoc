@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="enabling-the-observability-sidecar_{context}"]
+= Enabling the observability sidecar
+
+This procedure starts the local OpenCode observability sidecar.
+
+== Prerequisites
+
+* packetforge is installed
+* Port 4000 is free
+
+== Procedure
+
+. Run `packetforge opencode observe start --port 4000`.
+. Open `http://localhost:4000/`.
+
+
+== Verification
+
+. Confirm the dashboard renders.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

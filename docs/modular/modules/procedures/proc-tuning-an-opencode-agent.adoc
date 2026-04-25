@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="tuning-an-opencode-agent_{context}"]
+= Tuning an OpenCode agent
+
+This procedure adjusts agent parameters and validates the result.
+
+== Prerequisites
+
+* An OpenCode config exists
+* A behavioral corpus is available
+
+== Procedure
+
+. Run `packetforge opencode recommend --role build --model mock`.
+. Apply the recommended diff.
+
+
+== Verification
+
+. Run `packetforge opencode validate`.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

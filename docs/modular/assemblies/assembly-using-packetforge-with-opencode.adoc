@@ -1,0 +1,11 @@
+:_mod-docs-content-type: ASSEMBLY
+[id="using-packetforge-with-opencode_{context}"]
+= Using packetforge with OpenCode
+
+:context: opencode
+
+This assembly points an OpenCode workspace at the packetforge gateway and walks through tuning the first agent.
+
+include::../modules/concepts/con-opencode-agent-primitives.adoc[leveloffset=+1]
+include::../modules/procedures/proc-configuring-packetforge-as-an-opencode-provider.adoc[leveloffset=+1]
+include::../modules/procedures/proc-tuning-an-opencode-agent.adoc[leveloffset=+1]

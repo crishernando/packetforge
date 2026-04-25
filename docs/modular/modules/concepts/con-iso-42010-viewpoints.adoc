@@ -1,0 +1,7 @@
+:_mod-docs-content-type: CONCEPT
+[id="iso-42010-viewpoints_{context}"]
+= ISO 42010 viewpoints
+
+Viewpoints partition an architecture description into operational, functional, structural, behavioral, physical, information, network or security, safety, verification, and implementation perspectives.
+
+Each viewpoint has its own concerns, models, and stakeholders.

@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="routing-through-portkey_{context}"]
+= Routing through Portkey
+
+This procedure routes OpenCode through Portkey to the packetforge gateway.
+
+== Prerequisites
+
+* A Portkey API key is provisioned
+* An OpenCode config exists
+
+== Procedure
+
+. Run `packetforge opencode observe configure --proxy portkey`.
+. Re-run `packetforge opencode validate`.
+
+
+== Verification
+
+. Confirm headers are written.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

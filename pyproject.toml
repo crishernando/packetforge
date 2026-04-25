@@ -80,8 +80,15 @@ dev = [
     "opentelemetry-api>=1.24",
     "opentelemetry-sdk>=1.24",
 ]
+docs = [
+    "mkdocs>=1.5",
+    "mkdocs-material>=9.5",
+    "mkdocstrings[python]>=0.24",
+    "pymdown-extensions>=10.7",
+    "mike>=2.1",
+]
 all = [
-    "packetforge[gateway,provider,litellm,retrieval-haystack,retrieval-llamaindex,observability,auth-oidc,auth-mtls,dev]",
+    "packetforge[gateway,provider,litellm,retrieval-haystack,retrieval-llamaindex,observability,auth-oidc,auth-mtls,dev,docs]",
 ]
 
 [project.scripts]
@@ -95,7 +102,7 @@ Issues = "https://example.com/packetforge/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["packetforge*"]
+include = ["packetforge*", "packetforge_modular_docs*", "packetforge_opencode*"]
 
 [tool.setuptools.package-data]
 packetforge = ["py.typed"]

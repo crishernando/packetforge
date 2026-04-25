@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="configuring-oidc-auth_{context}"]
+= Configuring OIDC auth
+
+This procedure wires the gateway to an OIDC issuer.
+
+== Prerequisites
+
+* An OIDC issuer is reachable
+* JWKS endpoint is configured
+
+== Procedure
+
+. Set `PACKETFORGE_AUTH_MODE=oidc`.
+. Set `PACKETFORGE_AUTH_OIDC_ISSUER=https://issuer.example`.
+
+
+== Verification
+
+. Verify a token via the `/v1/models` endpoint.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

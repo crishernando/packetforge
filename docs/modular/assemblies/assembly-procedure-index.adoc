@@ -1,0 +1,35 @@
+:_mod-docs-content-type: ASSEMBLY
+[id="procedure-index_{context}"]
+= Procedure index
+
+:context: procindex
+
+This assembly aggregates every procedure module so each is reachable from at least one assembly.
+
+include::../modules/procedures/proc-applying-tuning-recommendations.adoc[leveloffset=+1]
+include::../modules/procedures/proc-authoring-a-task-packet.adoc[leveloffset=+1]
+include::../modules/procedures/proc-configuring-bearer-auth.adoc[leveloffset=+1]
+include::../modules/procedures/proc-configuring-mtls-auth.adoc[leveloffset=+1]
+include::../modules/procedures/proc-configuring-oidc-auth.adoc[leveloffset=+1]
+include::../modules/procedures/proc-configuring-packetforge-as-an-opencode-provider.adoc[leveloffset=+1]
+include::../modules/procedures/proc-creating-a-release-pr.adoc[leveloffset=+1]
+include::../modules/procedures/proc-creating-a-skill.adoc[leveloffset=+1]
+include::../modules/procedures/proc-creating-an-issue-driven-branch.adoc[leveloffset=+1]
+include::../modules/procedures/proc-deploying-with-docker-compose.adoc[leveloffset=+1]
+include::../modules/procedures/proc-enabling-the-observability-profile.adoc[leveloffset=+1]
+include::../modules/procedures/proc-enabling-the-observability-sidecar.adoc[leveloffset=+1]
+include::../modules/procedures/proc-installing-packetforge.adoc[leveloffset=+1]
+include::../modules/procedures/proc-installing-via-home-anchor.adoc[leveloffset=+1]
+include::../modules/procedures/proc-linting-modular-docs.adoc[leveloffset=+1]
+include::../modules/procedures/proc-mirroring-to-gitlab.adoc[leveloffset=+1]
+include::../modules/procedures/proc-publishing-docs-to-pages.adoc[leveloffset=+1]
+include::../modules/procedures/proc-routing-through-helicone.adoc[leveloffset=+1]
+include::../modules/procedures/proc-routing-through-portkey.adoc[leveloffset=+1]
+include::../modules/procedures/proc-running-a-packet-with-litellm.adoc[leveloffset=+1]
+include::../modules/procedures/proc-running-a-packet-with-mock-adapter.adoc[leveloffset=+1]
+include::../modules/procedures/proc-running-an-ab-comparison.adoc[leveloffset=+1]
+include::../modules/procedures/proc-running-tests-locally.adoc[leveloffset=+1]
+include::../modules/procedures/proc-running-tests-on-windows.adoc[leveloffset=+1]
+include::../modules/procedures/proc-running-tests-via-vscode.adoc[leveloffset=+1]
+include::../modules/procedures/proc-running-the-mock-gateway.adoc[leveloffset=+1]
+include::../modules/procedures/proc-tuning-an-opencode-agent.adoc[leveloffset=+1]

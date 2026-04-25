@@ -1,0 +1,21 @@
+:_mod-docs-content-type: ASSEMBLY
+[id="reference-index_{context}"]
+= Reference index
+
+:context: refindex
+
+This assembly aggregates every reference module in the modular corpus.
+
+include::../modules/references/ref-ci-stages.adoc[leveloffset=+1]
+include::../modules/references/ref-cli-commands.adoc[leveloffset=+1]
+include::../modules/references/ref-dem-element-types.adoc[leveloffset=+1]
+include::../modules/references/ref-environment-variables.adoc[leveloffset=+1]
+include::../modules/references/ref-finish-reasons.adoc[leveloffset=+1]
+include::../modules/references/ref-installer-environment-variables.adoc[leveloffset=+1]
+include::../modules/references/ref-modular-doc-rules.adoc[leveloffset=+1]
+include::../modules/references/ref-opencode-agent-parameters.adoc[leveloffset=+1]
+include::../modules/references/ref-prompt-content-parts.adoc[leveloffset=+1]
+include::../modules/references/ref-skill-schema.adoc[leveloffset=+1]
+include::../modules/references/ref-stream-events.adoc[leveloffset=+1]
+include::../modules/references/ref-task-packet-schema.adoc[leveloffset=+1]
+include::../modules/references/ref-vscode-tasks.adoc[leveloffset=+1]

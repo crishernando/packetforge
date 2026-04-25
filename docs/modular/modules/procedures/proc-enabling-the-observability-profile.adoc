@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="enabling-the-observability-profile_{context}"]
+= Enabling the observability profile
+
+This procedure enables the OTEL hooks profile.
+
+== Prerequisites
+
+* An OTLP collector endpoint is reachable
+* The observability extra is installed
+
+== Procedure
+
+. Set `PACKETFORGE_OTEL_ENABLED=1`.
+. Set `PACKETFORGE_OTEL_ENDPOINT=https://collector.example`.
+
+
+== Verification
+
+. Restart the gateway.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

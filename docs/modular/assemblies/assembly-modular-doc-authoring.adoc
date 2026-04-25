@@ -1,0 +1,11 @@
+:_mod-docs-content-type: ASSEMBLY
+[id="modular-doc-authoring_{context}"]
+= Modular doc authoring
+
+:context: modular
+
+This assembly explains how to author modular AsciiDoc following Red Hat conventions, lint with the packetforge linter, and audit recomposability.
+
+include::../modules/concepts/con-modular-documentation.adoc[leveloffset=+1]
+include::../modules/procedures/proc-linting-modular-docs.adoc[leveloffset=+1]
+include::../modules/references/ref-modular-doc-rules.adoc[leveloffset=+1]

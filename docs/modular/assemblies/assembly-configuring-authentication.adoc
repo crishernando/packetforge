@@ -1,0 +1,11 @@
+:_mod-docs-content-type: ASSEMBLY
+[id="configuring-authentication_{context}"]
+= Configuring authentication
+
+:context: auth
+
+This assembly walks through the three supported authentication modes.
+
+include::../modules/procedures/proc-configuring-bearer-auth.adoc[leveloffset=+1]
+include::../modules/procedures/proc-configuring-oidc-auth.adoc[leveloffset=+1]
+include::../modules/procedures/proc-configuring-mtls-auth.adoc[leveloffset=+1]

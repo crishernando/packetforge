@@ -1,14 +1,25 @@
 site_name: packetforge
 site_description: Deterministic TaskPacket architecture + OpenCode-compatible gateway.
 site_author: packetforge contributors
-repo_url: https://example.com/packetforge
-repo_name: packetforge
-edit_uri: ""
+site_url: https://crishernando.github.io/packetforge/
+repo_url: https://github.com/crishernando/packetforge
+repo_name: crishernando/packetforge
+edit_uri: edit/main/docs/
 
 strict: true
 
+extra:
+  version:
+    provider: mike
+    default: latest
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/crishernando/packetforge
+
 theme:
   name: material
+  logo: assets/logo.svg
+  favicon: assets/favicon.ico
   features:
     - navigation.tabs
     - navigation.sections
@@ -86,6 +97,11 @@ nav:
     - Packet authoring: guides/packet-authoring.md
     - Custom provider: guides/custom-provider.md
     - Gateway deployment: guides/gateway-deployment.md
+    - Pages deployment: guides/pages-deployment.md
+    - Modular docs authoring: guides/modular-docs-authoring.md
+    - Preview pipelines: guides/preview-pipelines.md
+  - Modular docs:
+    - Overview: modular/index.md
   - Reference:
     - API: reference/api.md
     - Schemas: reference/schemas.md
@@ -106,6 +122,8 @@ nav:
     - Chat vs Responses: trades/chat-vs-responses.md
     - Observability depth: trades/observability-depth.md
     - Contract testing: trades/contract-testing.md
+    - Docs modularity: trades/docs-modularity.md
+    - Install strategy: trades/install-strategy.md
   - ADRs:
     - Index: adrs/index.md
     - 0001 Deterministic packet baseline: adrs/0001-deterministic-packet-baseline.md
@@ -124,4 +142,9 @@ nav:
     - 0014 Dual endpoints + Skills: adrs/0014-dual-endpoints-skills.md
     - 0015 Pluggable retrieval: adrs/0015-pluggable-retrieval.md
     - 0016 OTEL hooks no-op default: adrs/0016-otel-hooks.md
+    - 0028 Documentation publishing: adrs/0028-documentation-publishing-strategy.md
+    - 0029 RHEL modular docs: adrs/0029-rhel-modular-docs.md
+    - 0030 Modular + Markdown coexistence: adrs/0030-modular-markdown-coexistence.md
+    - 0031 MR preview pipelines: adrs/0031-mr-preview-pipelines.md
+    - 0032 Home-anchored install: adrs/0032-home-anchored-install.md
   - Examples: examples/index.md

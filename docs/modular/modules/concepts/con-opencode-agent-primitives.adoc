@@ -1,0 +1,7 @@
+:_mod-docs-content-type: CONCEPT
+[id="opencode-agent-primitives_{context}"]
+= OpenCode agent primitives
+
+OpenCode distinguishes primary agents that own a session from subagents that handle a delegated step.
+
+System agents (compaction, title, summary) run unattended.

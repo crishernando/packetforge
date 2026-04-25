@@ -1,0 +1,7 @@
+:_mod-docs-content-type: CONCEPT
+[id="bounded-refinement-loop_{context}"]
+= Bounded refinement loop
+
+The bounded refinement loop bounds iterative LLM work by max steps, cost, and acceptance verdicts.
+
+Each iteration produces a verdict; the loop stops on `accept`, on budget exhaustion, or on hard error.

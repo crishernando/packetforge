@@ -1,0 +1,7 @@
+:_mod-docs-content-type: CONCEPT
+[id="taskpacket-architecture_{context}"]
+= TaskPacket architecture
+
+TaskPackets are deterministic, declarative units of work that capture acceptance criteria, output contracts, and an optional bounded refinement loop.
+
+A packet is a small, self-describing JSON-or-YAML object with explicit inputs, outputs, and validators.

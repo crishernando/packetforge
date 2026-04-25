@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="routing-through-helicone_{context}"]
+= Routing through Helicone
+
+This procedure routes OpenCode through Helicone for token tracking.
+
+== Prerequisites
+
+* A Helicone API key is provisioned
+* An OpenCode config exists
+
+== Procedure
+
+. Run `packetforge opencode observe configure --proxy helicone`.
+. Re-run `packetforge opencode validate`.
+
+
+== Verification
+
+. Confirm `Helicone-Auth` headers are written.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

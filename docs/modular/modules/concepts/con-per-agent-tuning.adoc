@@ -1,0 +1,7 @@
+:_mod-docs-content-type: CONCEPT
+[id="per-agent-tuning_{context}"]
+= Per agent tuning
+
+Per agent tuning sets temperature, top_p, max_steps, prompt, mode, and hidden flags independently for each agent.
+
+Tuning recommendations come from the closed-loop feedback engine.

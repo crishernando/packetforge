@@ -1,0 +1,10 @@
+:_mod-docs-content-type: ASSEMBLY
+[id="cross-platform-development_{context}"]
+= Cross-platform development
+
+:context: xplat
+
+This assembly covers cross-platform parity rules and Windows-specific workflows.
+
+include::../modules/concepts/con-cross-platform-shell-parity.adoc[leveloffset=+1]
+include::../modules/procedures/proc-running-tests-on-windows.adoc[leveloffset=+1]

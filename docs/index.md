@@ -1,5 +1,13 @@
 # packetforge
 
+[![latest](https://img.shields.io/badge/docs-latest-3f51b5)](https://crishernando.github.io/packetforge/)
+[![dev](https://img.shields.io/badge/docs-dev_preview-ff9800)](https://crishernando.github.io/packetforge/staging/)
+[![GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/crishernando/packetforge)
+
+**What's deployed**: production at the latest tag, dev preview under `/staging/`,
+per-PR previews under `/preview/pr-<N>/`. See
+[Pages deployment guide](guides/pages-deployment.md).
+
 **packetforge** unifies two complementary ideas in a single Apache-2.0 Python codebase:
 
 1. A **deterministic TaskPacket architecture** for programmatic technical-document and

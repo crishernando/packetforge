@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="applying-tuning-recommendations_{context}"]
+= Applying tuning recommendations
+
+This procedure applies a tuning recommendation diff after review.
+
+== Prerequisites
+
+* A recommendation diff exists
+* An opencode.json backup is configured
+
+== Procedure
+
+. Inspect the diff via `git apply --check`.
+. Run `packetforge opencode apply-recommendations --yes`.
+
+
+== Verification
+
+. Verify the resulting config validates.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

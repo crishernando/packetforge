@@ -1,0 +1,24 @@
+:_mod-docs-content-type: PROCEDURE
+[id="creating-an-issue-driven-branch_{context}"]
+= Creating an issue-driven branch
+
+This procedure starts work from a tracker issue.
+
+== Prerequisites
+
+* An issue exists with a numeric ID
+* git is configured
+
+== Procedure
+
+. Run `python ci/scripts/lib/issue_to_branch.py <id>`.
+. Push the branch with `git push -u origin <branch>`.
+
+
+== Verification
+
+. Open a draft pull request.
+
+== Additional resources
+
+* xref:taskpacket-architecture[TaskPacket architecture]

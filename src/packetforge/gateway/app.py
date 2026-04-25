@@ -27,6 +27,11 @@ from packetforge.gateway.routes import chat as chat_routes
 from packetforge.gateway.routes import health as health_routes
 from packetforge.gateway.routes import models as models_routes
 from packetforge.gateway.routes import responses as responses_routes
+
+try:  # opencode meta is optional; keep gateway functional without the package.
+    from packetforge.gateway.routes import opencode_meta as opencode_meta_routes
+except Exception:  # pragma: no cover
+    opencode_meta_routes = None  # type: ignore[assignment]
 from packetforge.skills import SkillRegistry
 
 
@@ -113,6 +118,8 @@ def build_app(
     app.include_router(models_routes.router)
     app.include_router(chat_routes.router)
     app.include_router(responses_routes.router)
+    if opencode_meta_routes is not None:
+        app.include_router(opencode_meta_routes.router)
 
     return app
 

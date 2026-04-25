@@ -1,0 +1,11 @@
+:_mod-docs-content-type: ASSEMBLY
+[id="{{ slug }}_{context}"]
+= {{ title }}
+
+:context: {{ context }}
+
+{{ intro | default("Brief introduction reframing the user story for this assembly.") }}
+
+{% for inc in includes %}
+include::{{ inc }}[leveloffset=+1]
+{% endfor %}

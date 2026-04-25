@@ -1,0 +1,16 @@
+:_mod-docs-content-type: REFERENCE
+[id="cli-commands_{context}"]
+= CLI commands
+
+This reference lists every `packetforge` CLI command.
+
+|===
+| Command | Purpose
+| `packet run`        | Run a packet end-to-end.
+| `gateway serve`     | Start the gateway.
+| `mock serve`        | Start the mock endpoint.
+| `docs lint`         | Lint modular docs.
+| `docs audit`        | Audit modular docs.
+| `opencode init`     | Init an OpenCode config.
+| `opencode validate` | Validate an OpenCode config.
+|===

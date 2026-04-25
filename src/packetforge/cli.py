@@ -233,5 +233,21 @@ def schemas_export(out_dir: str) -> None:
     click.echo(f"wrote schemas to {out}")
 
 
+# ---- modular docs subcommand --------------------------------------------
+try:
+    from packetforge_modular_docs.cli import docs_group as _docs_group
+    main.add_command(_docs_group)
+except Exception:  # noqa: BLE001
+    # Optional: if the modular_docs package isn't installed, skip silently.
+    pass
+
+# ---- opencode subcommand -------------------------------------------------
+try:
+    from packetforge_opencode.cli import opencode_group as _opencode_group
+    main.add_command(_opencode_group)
+except Exception:  # noqa: BLE001
+    pass
+
+
 if __name__ == "__main__":
     main()

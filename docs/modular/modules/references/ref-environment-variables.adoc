@@ -1,0 +1,14 @@
+:_mod-docs-content-type: REFERENCE
+[id="environment-variables_{context}"]
+= Environment variables
+
+This reference lists every supported environment variable.
+
+|===
+| Variable | Purpose
+| `PACKETFORGE_AUTH_MODE` | Auth mode selector.
+| `PACKETFORGE_OTEL_ENABLED` | Enable OTEL hooks.
+| `PAGES_PREFIX` | Subpath for docs deploy.
+| `APP_HOME` | Home-anchor install root.
+| `INSTALL_MODE` | link or copy install mode.
+|===

@@ -1,0 +1,148 @@
+name: Preview pipeline
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main, dev]
+
+permissions:
+  contents: read
+  pull-requests: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: preview-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  PREVIEW_PATH: /preview/pr-${{ github.event.pull_request.number }}/
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev,docs]"
+      - run: bash ci/scripts/lint_python.sh
+      - run: bash ci/scripts/lint_modular_docs.sh docs/modular/
+
+  test-unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev,docs]"
+      - run: bash ci/scripts/test_unit.sh
+
+  test-modular-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev,docs]"
+      - run: bash ci/scripts/test_modular_docs.sh
+
+  test-opencode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev,docs]"
+      - run: bash ci/scripts/test_opencode.sh
+
+  test-install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev,docs]"
+      - run: bash ci/scripts/test_install.sh
+
+  install-smoke:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install via home-anchor (Linux)
+        if: runner.os == 'Linux'
+        env:
+          APP_HOME: ${{ github.workspace }}/.ci-home
+          INSTALL_MODE: link
+          CIMode: "1"
+        run: bash scripts/install.sh --ci-mode
+      - name: Install via home-anchor (Windows)
+        if: runner.os == 'Windows'
+        env:
+          APP_HOME: ${{ github.workspace }}/.ci-home
+          INSTALL_MODE: copy
+          CIMode: "1"
+        shell: pwsh
+        run: pwsh scripts/install.ps1 -CIMode
+      - name: Run version check (Linux)
+        if: runner.os == 'Linux'
+        env:
+          APP_HOME: ${{ github.workspace }}/.ci-home
+        run: bash $APP_HOME/run.sh --version
+
+  docs-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev,docs]"
+      - name: Build with preview prefix
+        env:
+          PAGES_PREFIX: ${{ env.PREVIEW_PATH }}
+        run: bash ci/scripts/docs.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-site-pr-${{ github.event.pull_request.number }}
+          path: .ci-artifacts/site
+
+  release-gates:
+    if: github.base_ref == 'main'
+    runs-on: ubuntu-latest
+    needs: [lint, test-unit, test-modular-docs, docs-build]
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev,docs]"
+      - name: Release gates (gate, regression, coverage, DEM)
+        run: bash ci/scripts/release_gates.sh
+
+  summary:
+    if: always()
+    runs-on: ubuntu-latest
+    needs: [lint, test-unit, test-modular-docs, test-opencode, test-install, docs-build]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev,docs]"
+      - name: Render and post sticky comment
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          PREVIEW_URL: https://crishernando.github.io/packetforge${{ env.PREVIEW_PATH }}
+          LINT_STATUS: ${{ needs.lint.result }}
+          UNIT_STATUS: ${{ needs.test-unit.result }}
+          MODULAR_STATUS: ${{ needs.test-modular-docs.result }}
+          OPENCODE_STATUS: ${{ needs.test-opencode.result }}
+          INSTALL_STATUS: ${{ needs.test-install.result }}
+          DOCS_STATUS: ${{ needs.docs-build.result }}
+        run: bash ci/scripts/preview_summary.sh
