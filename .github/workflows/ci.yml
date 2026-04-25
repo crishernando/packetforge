@@ -1,73 +1,119 @@
 # GitHub Actions — faithful mirror of .gitlab-ci.yml.
 #
-# Both pipelines call the same ci/scripts/*.sh scripts so behaviour is
-# identical. The shell-script abstraction is the contract. See
-# docs/trades/cicd-platform.md and docs/adrs/0011-canonical-gitlab-ci-with-github-actions-mirror.md.
+# All stages delegate to ci/scripts/*.sh (Linux/macOS) or
+# ci/scripts/*.ps1 (Windows). The shell-script abstraction is the
+# contract. See docs/trades/cicd-platform.md and
+# docs/adrs/0012-shell-script-ci.md.
+#
+# Branch-aware gate rules:
+#   PR → dev   : lint, unit, contract, provider, integration, mkdocs-strict, smoke
+#   PR → main  : all-of-above + regression, package, coverage ≥85%, release-gate
+#   push dev   : same as PR→dev + publish docs-preview artifact
+#   push main  : everything + tag release + build wheel/sdist + GitHub Pages
 
 name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
-    branches: [main]
+    branches: [main, dev]
+  workflow_dispatch:
 
 env:
   CI_ARTIFACTS_DIR: ./.ci-artifacts
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
 
+# ── Reusable checkout+python setup ───────────────────────────────────────────
+# (Used via needs: [setup])
+
 jobs:
+  # ── Setup ──────────────────────────────────────────────────────────────────
   setup:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+        with: { python-version: "3.12" }
       - run: bash ci/scripts/setup_venv.sh
+      - uses: actions/cache@v4
+        with:
+          path: .venv
+          key: venv-${{ runner.os }}-${{ hashFiles('pyproject.toml') }}
 
-  lint-python:
-    needs: setup
+  # ── Lint ──────────────────────────────────────────────────────────────────
+  lint:
+    needs: [setup]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+        with: { python-version: "3.12" }
       - run: bash ci/scripts/setup_venv.sh
       - run: bash ci/scripts/lint_python.sh
+      - run: bash ci/scripts/validate_yaml.sh
+      - run: bash ci/scripts/validate_parity.sh
 
   lint-openapi:
-    needs: setup
+    needs: [setup]
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
+        with: { node-version: "20" }
       - run: bash ci/scripts/setup_npm.sh
       - run: bash ci/scripts/lint_openapi.sh
 
-  lint-yaml:
-    needs: setup
+  lint-commits:
+    needs: [setup]
     runs-on: ubuntu-latest
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: bash ci/scripts/setup_venv.sh
-      - run: bash ci/scripts/validate_yaml.sh
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: bash ci/scripts/lint_commits.sh
 
+  # ── Windows parity smoke gate ─────────────────────────────────────────────
+  lint-windows:
+    needs: [setup]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - shell: pwsh
+        run: pwsh -NoProfile -File ci/scripts/setup_venv.ps1
+      - shell: pwsh
+        run: pwsh -NoProfile -File ci/scripts/lint_python.ps1
+
+  test-unit-windows:
+    needs: [setup]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - shell: pwsh
+        run: pwsh -NoProfile -File ci/scripts/setup_venv.ps1
+      - shell: pwsh
+        run: pwsh -NoProfile -File ci/scripts/test_unit.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: junit-unit-windows
+          path: .ci-artifacts/
+
+  # ── Tests ─────────────────────────────────────────────────────────────────
   test-unit:
-    needs: [lint-python]
+    needs: [lint]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+        with: { python-version: "3.12" }
       - run: bash ci/scripts/setup_venv.sh
       - run: bash ci/scripts/test_unit.sh
       - uses: actions/upload-artifact@v4
@@ -82,8 +128,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+        with: { python-version: "3.12" }
       - run: bash ci/scripts/setup_venv.sh
       - run: bash ci/scripts/test_contract.sh
 
@@ -93,8 +138,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+        with: { python-version: "3.12" }
       - run: bash ci/scripts/setup_venv.sh
       - run: bash ci/scripts/test_provider.sh
 
@@ -104,48 +148,109 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+        with: { python-version: "3.12" }
       - run: bash ci/scripts/setup_venv.sh
       - run: bash ci/scripts/test_integration.sh
 
-  test-regression:
-    needs: [setup]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: bash ci/scripts/setup_venv.sh
-      - run: bash ci/scripts/test_regression.sh
-
-  build-docs:
+  mkdocs-strict:
     needs: [test-unit]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+        with: { python-version: "3.12" }
       - run: bash ci/scripts/setup_venv.sh
       - run: bash ci/scripts/docs.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: site
-          path: site/
+          name: docs-preview
+          path: .ci-artifacts/site/
 
-  build-package:
+  smoke:
     needs: [test-unit]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+        with: { python-version: "3.12" }
+      - run: bash ci/scripts/setup_venv.sh
+      - run: bash ci/scripts/smoke.sh
+
+  # ── PR→main only ──────────────────────────────────────────────────────────
+  test-regression:
+    needs: [setup]
+    if: github.base_ref == 'main' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: bash ci/scripts/setup_venv.sh
+      - run: bash ci/scripts/test_regression.sh
+
+  build-package:
+    needs: [test-unit]
+    if: github.base_ref == 'main' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
       - run: bash ci/scripts/setup_venv.sh
       - run: bash ci/scripts/package.sh
       - uses: actions/upload-artifact@v4
         with:
           name: dist
-          path: dist/
+          path: .ci-artifacts/dist/
+
+  release-gate:
+    needs: [test-unit, test-regression, mkdocs-strict, smoke, build-package]
+    if: github.base_ref == 'main' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: bash ci/scripts/setup_venv.sh
+      - uses: actions/download-artifact@v4
+        with: { name: junit-unit, path: .ci-artifacts/ }
+        continue-on-error: true
+      - env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_LABELS_CSV: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: bash ci/scripts/release_gate.sh
+
+  # ── push main: tag + publish ──────────────────────────────────────────────
+  publish-release:
+    needs: [release-gate]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: bash ci/scripts/setup_venv.sh
+      - run: bash ci/scripts/package.sh
+      - name: Extract version
+        id: ver
+        run: |
+          VER=$(grep -P '^version\s*=' pyproject.toml | grep -oP '[\d.]+' | head -1)
+          echo "version=$VER" >> $GITHUB_OUTPUT
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: v${{ steps.ver.outputs.version }}
+          files: .ci-artifacts/dist/*
+          generate_release_notes: true
+      - name: Deploy docs to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: .ci-artifacts/site

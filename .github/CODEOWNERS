@@ -1,0 +1,14 @@
+# CODEOWNERS — every path maps to at least one reviewer.
+# GitHub enforces this as required review approval on protected branches.
+# GitLab honours CODEOWNERS in .github/ as of GitLab 15.8+.
+
+* @crishernando
+/src/packetforge/gateway/ @crishernando
+/src/packetforge/provider/ @crishernando
+/src/packetforge/packet/ @crishernando
+/specs/openapi/ @crishernando
+/docs/adrs/ @crishernando
+/docs/trades/ @crishernando
+/.github/ @crishernando
+/.gitlab-ci.yml @crishernando
+/ci/ @crishernando

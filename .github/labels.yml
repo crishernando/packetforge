@@ -1,0 +1,171 @@
+# .github/labels.yml — label taxonomy for packetforge.
+#
+# Sync with:  bash ci/scripts/sync_labels.sh
+# (calls `gh label create --force` for each entry)
+
+labels:
+  # ── Type ──────────────────────────────────────────────────────────────────
+  - name: "type:feature"
+    color: "0075ca"
+    description: "New feature or enhancement"
+
+  - name: "type:bug"
+    color: "d73a4a"
+    description: "Something is not working as expected"
+
+  - name: "type:chore"
+    color: "cfd3d7"
+    description: "Maintenance, refactoring, dependency updates"
+
+  - name: "type:docs"
+    color: "0e8a16"
+    description: "Documentation addition or correction"
+
+  - name: "type:security"
+    color: "5319e7"
+    description: "Security patch or hardening"
+
+  - name: "type:release"
+    color: "e4b429"
+    description: "Release tracking issue or PR"
+
+  # ── Priority ──────────────────────────────────────────────────────────────
+  - name: "priority:p0"
+    color: "b60205"
+    description: "P0 — drop everything, fix now"
+
+  - name: "priority:p1"
+    color: "d93f0b"
+    description: "P1 — high priority, current sprint"
+
+  - name: "priority:p2"
+    color: "e4e669"
+    description: "P2 — medium priority, next sprint"
+
+  - name: "priority:p3"
+    color: "c2e0c6"
+    description: "P3 — low priority, backlog"
+
+  # ── Severity ──────────────────────────────────────────────────────────────
+  - name: "severity:s1"
+    color: "b60205"
+    description: "S1 — Critical: data loss or system down"
+
+  - name: "severity:s2"
+    color: "d93f0b"
+    description: "S2 — High: major feature broken, no workaround"
+
+  - name: "severity:s3"
+    color: "e4e669"
+    description: "S3 — Medium: degraded, workaround exists"
+
+  - name: "severity:s4"
+    color: "c2e0c6"
+    description: "S4 — Low: cosmetic or minor"
+
+  # ── Area ──────────────────────────────────────────────────────────────────
+  - name: "area:packet"
+    color: "0052cc"
+    description: "TaskPacket models, compiler, templates, validators"
+
+  - name: "area:execution"
+    color: "0052cc"
+    description: "Execution core and adapters"
+
+  - name: "area:provider"
+    color: "0052cc"
+    description: "Provider protocol and adapters"
+
+  - name: "area:gateway"
+    color: "0052cc"
+    description: "FastAPI gateway, routes, guards, translation"
+
+  - name: "area:skills"
+    color: "0052cc"
+    description: "Skill registry, binding, models"
+
+  - name: "area:retrieval"
+    color: "0052cc"
+    description: "Retrieval adapters (Haystack, LlamaIndex, in-memory)"
+
+  - name: "area:auth"
+    color: "0052cc"
+    description: "Authentication and authorisation"
+
+  - name: "area:observability"
+    color: "0052cc"
+    description: "OpenTelemetry, metrics, tracing, Prometheus"
+
+  - name: "area:ci"
+    color: "0052cc"
+    description: "CI/CD pipeline, scripts, hooks"
+
+  - name: "area:docs"
+    color: "0052cc"
+    description: "Documentation site and content"
+
+  - name: "area:arch"
+    color: "0052cc"
+    description: "Architecture decisions, ADRs, trade studies"
+
+  # ── State ─────────────────────────────────────────────────────────────────
+  - name: "state:triage"
+    color: "ededed"
+    description: "Needs triage — not yet assessed"
+
+  - name: "state:ready"
+    color: "0e8a16"
+    description: "Ready for development — branch automation will trigger"
+
+  - name: "state:in-progress"
+    color: "fbca04"
+    description: "Actively being worked on"
+
+  - name: "state:blocked"
+    color: "d73a4a"
+    description: "Blocked on an external dependency or decision"
+
+  - name: "state:in-review"
+    color: "0075ca"
+    description: "PR open and awaiting review"
+
+  - name: "state:done"
+    color: "c2e0c6"
+    description: "Completed and merged"
+
+  # ── Workflow flags ─────────────────────────────────────────────────────────
+  - name: "breaking-change"
+    color: "b60205"
+    description: "Introduces a breaking change to public API or wire format"
+
+  - name: "good-first-issue"
+    color: "7057ff"
+    description: "Good entry point for new contributors"
+
+  - name: "help-wanted"
+    color: "008672"
+    description: "Extra attention or expertise is needed"
+
+  - name: "dependencies"
+    color: "cfd3d7"
+    description: "Dependency update (automated or manual)"
+
+  - name: "branch:created"
+    color: "bfd4f2"
+    description: "Automation has created a feature branch for this issue"
+
+  - name: "branch:merged"
+    color: "c2e0c6"
+    description: "Feature branch has been merged"
+
+  - name: "release-candidate"
+    color: "e4b429"
+    description: "This issue tracks a release candidate"
+
+  - name: "triage"
+    color: "ededed"
+    description: "Awaiting initial triage"
+
+  - name: "confidential"
+    color: "5319e7"
+    description: "Sensitive issue — handle with care, limit visibility"

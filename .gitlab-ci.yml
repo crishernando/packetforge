@@ -5,6 +5,16 @@
 # .github/workflows/ci.yml file is a faithful mirror — same scripts, same
 # artifact paths, same exit conventions.
 #
+# Branch-aware rules:
+#   MR target = dev   → lint + test:unit/contract/provider/integration + mkdocs-strict + smoke
+#   MR target = main  → all-of-above + test:regression + build:package + release-gate
+#   push main         → full pipeline + publish:pages
+#
+# Windows parity:
+#   windows-parity job calls pwsh ci/scripts/test_unit.ps1 on a Windows runner
+#   tagged with 'windows'. Register such a runner with shell: pwsh in its config.
+#   See docs/guides/cicd.md for registration instructions.
+#
 # See docs/guides/cicd.md and docs/trades/cicd-platform.md for rationale.
 ###############################################################################
 
@@ -13,6 +23,7 @@ stages:
   - lint
   - test
   - build
+  - release
   - publish
 
 variables:
@@ -35,7 +46,7 @@ default:
       - .pip-cache/
 
 ###############################################################################
-# Reusable templates (.gitlab/ci_templates/*.gitlab-ci.yml)
+# Reusable templates
 ###############################################################################
 
 include:
@@ -45,7 +56,7 @@ include:
   - local: .gitlab/ci_templates/release.gitlab-ci.yml
 
 ###############################################################################
-# Stages
+# Setup
 ###############################################################################
 
 setup:
@@ -56,6 +67,10 @@ setup:
     paths:
       - .venv/
     expire_in: 1 hour
+
+###############################################################################
+# Lint
+###############################################################################
 
 lint:python:
   stage: lint
@@ -69,13 +84,31 @@ lint:openapi:
   script:
     - bash ci/scripts/setup_npm.sh
     - bash ci/scripts/lint_openapi.sh
-  allow_failure: true # spectral is advisory if node not available
+  allow_failure: true
 
 lint:yaml:
   stage: lint
   needs: ["setup"]
   script:
     - bash ci/scripts/validate_yaml.sh
+
+lint:parity:
+  stage: lint
+  needs: ["setup"]
+  script:
+    - bash ci/scripts/validate_parity.sh
+
+lint:commits:
+  stage: lint
+  needs: ["setup"]
+  script:
+    - bash ci/scripts/setup_npm.sh
+    - bash ci/scripts/lint_commits.sh
+  allow_failure: true
+
+###############################################################################
+# Test — runs on all branches
+###############################################################################
 
 test:unit:
   stage: test
@@ -85,13 +118,13 @@ test:unit:
   artifacts:
     when: always
     paths:
-      - .ci-artifacts/junit.xml
-      - .ci-artifacts/coverage.xml
+      - .ci-artifacts/junit-unit.xml
+      - .ci-artifacts/coverage-unit.xml
     reports:
-      junit: .ci-artifacts/junit.xml
+      junit: .ci-artifacts/junit-unit.xml
       coverage_report:
         coverage_format: cobertura
-        path: .ci-artifacts/coverage.xml
+        path: .ci-artifacts/coverage-unit.xml
 
 test:contract:
   stage: test
@@ -101,7 +134,7 @@ test:contract:
   artifacts:
     when: always
     paths:
-      - .ci-artifacts/junit.xml
+      - .ci-artifacts/junit-contract.xml
 
 test:provider:
   stage: test
@@ -115,20 +148,60 @@ test:integration:
   script:
     - bash ci/scripts/test_integration.sh
 
+smoke:
+  stage: test
+  needs: ["test:unit"]
+  script:
+    - bash ci/scripts/smoke.sh
+
+###############################################################################
+# Test — MR→main or push main only
+###############################################################################
+
 test:regression:
   stage: test
   needs: ["setup"]
   script:
     - bash ci/scripts/test_regression.sh
+  rules:
+    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"
+    - if: $CI_COMMIT_BRANCH == "main"
+
+###############################################################################
+# Windows parity (requires a Windows runner tagged 'windows' with shell: pwsh)
+# See docs/guides/cicd.md for runner registration.
+###############################################################################
+
+windows-parity:
+  stage: test
+  needs: []
+  tags:
+    - windows
+  before_script: []  # Override default Linux before_script
+  script:
+    - pwsh -NoProfile -File ci/scripts/setup_venv.ps1
+    - pwsh -NoProfile -File ci/scripts/test_unit.ps1
+  artifacts:
+    when: always
+    paths:
+      - .ci-artifacts/junit-unit.xml
+  rules:
+    - if: $CI_RUNNER_TAGS =~ /windows/
+      when: always
+    - when: never
+
+###############################################################################
+# Build
+###############################################################################
 
 build:docs:
   stage: build
-  needs: ["setup"]
+  needs: ["test:unit"]
   script:
     - bash ci/scripts/docs.sh
   artifacts:
     paths:
-      - site/
+      - .ci-artifacts/site/
     expire_in: 1 week
 
 build:package:
@@ -138,14 +211,49 @@ build:package:
     - bash ci/scripts/package.sh
   artifacts:
     paths:
-      - dist/
+      - .ci-artifacts/dist/
     expire_in: 1 week
+  rules:
+    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"
+    - if: $CI_COMMIT_BRANCH == "main"
+
+###############################################################################
+# Release gate — MR→main or push main only
+###############################################################################
+
+release:gate:
+  stage: release
+  needs: ["test:unit", "test:regression", "build:docs", "build:package", "smoke"]
+  script:
+    - bash ci/scripts/release_gate.sh
+  variables:
+    PR_TITLE: $CI_MERGE_REQUEST_TITLE
+    PR_LABELS_CSV: $CI_MERGE_REQUEST_LABELS
+  rules:
+    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"
+    - if: $CI_COMMIT_BRANCH == "main"
+
+# Manual release PR creation from GitLab pipeline (calls release_pr.sh which
+# supports both $GH_TOKEN and $GITLAB_TOKEN — see ci/scripts/release_pr.sh).
+release:create-mr:
+  stage: release
+  needs: ["release:gate"]
+  script:
+    - bash ci/scripts/release_pr.sh
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      when: manual
+      allow_failure: true
+
+###############################################################################
+# Publish
+###############################################################################
 
 publish:pages:
   stage: publish
   needs: ["build:docs"]
   script:
-    - mv site public
+    - mv .ci-artifacts/site public
   artifacts:
     paths:
       - public

@@ -1,0 +1,52 @@
+name: "Release"
+description: "Track a release candidate and its gate checklist."
+title: "[release] v"
+labels:
+  - "type:release"
+  - "release-candidate"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template to track a release. The PR is created automatically by the
+        `release-pr.yml` workflow. All gates must be ✅ before merging into `main`.
+
+  - type: input
+    id: target_version
+    attributes:
+      label: "Target version"
+      description: "The version being released (matches pyproject.toml)."
+      placeholder: "0.4.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: changelog_summary
+    attributes:
+      label: "Changelog summary"
+      description: "High-level summary of changes included in this release. The full CHANGELOG entry will be generated automatically."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: gate_checklist
+    attributes:
+      label: "Release gate checklist"
+      description: "All items must be checked before the release PR can merge."
+      options:
+        - label: "All CI jobs are green on `dev` HEAD"
+          required: true
+        - label: "`mkdocs build --strict` succeeds"
+          required: true
+        - label: "Smoke tests pass"
+          required: true
+        - label: "Coverage ≥ 85 %"
+          required: true
+        - label: "No open S1 or S2 bugs"
+          required: true
+        - label: "`pyproject.toml` version matches this release tag"
+          required: true
+        - label: "`CHANGELOG.md` has an entry for this version"
+          required: true
+        - label: "ADR filed for any breaking change"
+          required: false

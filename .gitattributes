@@ -1,0 +1,40 @@
+# .gitattributes — line-ending and encoding policy.
+# See docs/adrs/0020-cross-platform-shell-parity.md.
+
+# Default: normalise to LF on commit, check out as-is on all platforms.
+* text=auto eol=lf
+
+# PowerShell scripts: CRLF on Windows-native authoring.
+# pwsh 7+ handles CRLF natively; UTF-8 without BOM is used consistently.
+*.ps1 text eol=crlf
+*.psm1 text eol=crlf
+*.psd1 text eol=crlf
+
+# Windows batch/cmd: must be CRLF for cmd.exe compatibility.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Shell scripts: always LF so Git Bash on Windows runs them without dos2unix.
+*.sh  text eol=lf
+
+# YAML / JSON / TOML: LF everywhere.
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+
+# Markdown: LF.
+*.md   text eol=lf
+
+# Python: LF.
+*.py   text eol=lf
+
+# Binary files: no text processing.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.whl  binary
+*.gz   binary
+*.zip  binary

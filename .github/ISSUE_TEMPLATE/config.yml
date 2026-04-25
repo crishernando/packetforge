@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Discussions (Q&A, ideas)"
+    url: https://github.com/crishernando/packetforge/discussions
+    about: "Use GitHub Discussions for questions, ideas, and general conversation."
+  - name: "Security vulnerabilities"
+    url: mailto:security@packetforge.dev
+    about: "Report sensitive security issues by email. Do NOT use public issues for exploit details."

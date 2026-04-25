@@ -1,0 +1,37 @@
+; .editorconfig — consistent editor settings across all platforms and editors.
+; See docs/adrs/0020-cross-platform-shell-parity.md.
+; UTF-8 without BOM is used consistently (pwsh 7+ handles it natively).
+
+root = true
+
+[*]
+charset             = utf-8
+end_of_line         = lf
+indent_style        = space
+indent_size         = 4
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+[*.ps1]
+; PowerShell: CRLF for Windows-native authoring, UTF-8 without BOM.
+end_of_line = crlf
+indent_size = 4
+
+[*.{cmd,bat}]
+end_of_line = crlf
+
+[*.{yml,yaml}]
+indent_size = 2
+
+[*.{json,jsonc}]
+indent_size = 2
+
+[*.{md,markdown}]
+trim_trailing_whitespace = false
+indent_size = 2
+
+[Makefile]
+indent_style = tab
+
+[*.toml]
+indent_size = 4

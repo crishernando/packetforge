@@ -1,0 +1,42 @@
+name: "Documentation"
+description: "Report a gap, error, or improvement in the documentation."
+title: "[docs] "
+labels:
+  - "type:docs"
+  - "triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template for documentation issues — missing pages, inaccurate content, broken links, etc.
+
+  - type: input
+    id: title
+    attributes:
+      label: "Docs issue title"
+    validations:
+      required: true
+
+  - type: input
+    id: page_section
+    attributes:
+      label: "Page / section"
+      description: "Which page or section is affected?"
+      placeholder: "docs/guides/local-dev.md — 'Docker Compose' section"
+    validations:
+      required: true
+
+  - type: textarea
+    id: change_summary
+    attributes:
+      label: "Change summary"
+      description: "What needs to be changed and why?"
+    validations:
+      required: true
+
+  - type: input
+    id: linked_source
+    attributes:
+      label: "Linked source of truth"
+      description: "Link to the code, spec, or ADR that the docs should reflect."
+      placeholder: "specs/openapi/gateway.yaml or docs/adrs/0007-openapi-3-1-truth.md"

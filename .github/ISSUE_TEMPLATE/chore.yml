@@ -1,0 +1,42 @@
+name: "Chore / Maintenance"
+description: "Internal maintenance, refactoring, dependency updates, or CI work."
+title: "[chore] "
+labels:
+  - "type:chore"
+  - "triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template for maintenance tasks that do not add user-visible features or fix bugs.
+
+  - type: input
+    id: title
+    attributes:
+      label: "Chore title"
+      description: "One-line description of the maintenance task."
+      placeholder: "Bump pydantic to 2.7.x"
+    validations:
+      required: true
+
+  - type: input
+    id: scope
+    attributes:
+      label: "Scope"
+      description: "Which modules, packages, or subsystems are touched?"
+      placeholder: "pyproject.toml, src/packetforge/provider/"
+
+  - type: textarea
+    id: justification
+    attributes:
+      label: "Justification"
+      description: "Why is this chore necessary? Link to upstream changelogs or CVEs if applicable."
+    validations:
+      required: true
+
+  - type: textarea
+    id: side_effects
+    attributes:
+      label: "Side effects"
+      description: "Known behaviour changes, API breaks, or required follow-up work."
+      value: "None expected."

@@ -1,0 +1,96 @@
+name: "Bug Report"
+description: "Report a defect or unexpected behaviour."
+title: "[bug] "
+labels:
+  - "type:bug"
+  - "triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please fill in as much detail as possible. Redact secrets — the gateway's redactor should already strip them from logs.
+
+  - type: input
+    id: title
+    attributes:
+      label: "Bug title"
+      description: "One-line description of the defect."
+      placeholder: "Gateway returns 500 when packet contains empty system prompt"
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected behaviour"
+      description: "What should happen?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: "Actual behaviour"
+      description: "What actually happens?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro_steps
+    attributes:
+      label: "Reproduction steps"
+      description: "Minimal steps to reproduce the issue."
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Environment"
+      description: "Fill in your environment details."
+      value: |
+        - **packetforge version**: (run `python -m packetforge --version`)
+        - **Python version**: (run `python --version`)
+        - **OS**: (e.g. macOS 14.4, Ubuntu 22.04)
+        - **Internal endpoint type**: mock / real
+        - **Gateway deploy**: local / Docker / k8s
+    validations:
+      required: true
+
+  - type: input
+    id: suspected_component
+    attributes:
+      label: "Suspected component"
+      description: "Which module or subsystem is likely responsible?"
+      placeholder: "gateway/routes/chat.py, packet/compiler.py, ..."
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: "Severity"
+      description: "S1 = system down/data loss; S2 = major feature broken; S3 = degraded/workaround exists; S4 = cosmetic."
+      options:
+        - "S1 — Critical (data loss / system down)"
+        - "S2 — High (major feature broken, no workaround)"
+        - "S3 — Medium (degraded, workaround exists)"
+        - "S4 — Low (cosmetic / minor)"
+    validations:
+      required: true
+
+  - type: input
+    id: regression_introduced_by
+    attributes:
+      label: "Regression introduced by"
+      description: "If this is a regression, which commit or PR introduced it?"
+      placeholder: "abc1234 or #42 or N/A"
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Logs / stack trace"
+      description: "Paste relevant logs. Redact secrets first."
+      render: shell

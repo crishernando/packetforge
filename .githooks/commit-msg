@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# .githooks/commit-msg — Conventional Commits validator.
+#
+# Validates that the commit message matches the Conventional Commits pattern:
+#   <type>[optional scope][optional !]: <description>
+#
+# Types: feat fix chore docs refactor test ci build perf revert security release
+#
+# Bypass: GIT_COMMIT_MSG_SKIP=1 (for machine-generated or merge commits)
+
+set -euo pipefail
+
+COMMIT_MSG_FILE="$1"
+COMMIT_MSG="$(cat "${COMMIT_MSG_FILE}")"
+
+# Skip merge commits and fixups
+if echo "${COMMIT_MSG}" | grep -qE '^(Merge |Revert |Squash )'; then
+  exit 0
+fi
+
+# Skip if bypass flag set
+if [[ "${GIT_COMMIT_MSG_SKIP:-0}" == "1" ]]; then
+  exit 0
+fi
+
+PATTERN='^(feat|fix|chore|docs|refactor|test|ci|build|perf|revert|security|release)(\([^)]+\))?(!)?: .{1,100}'
+
+if ! echo "${COMMIT_MSG}" | head -1 | grep -qP "${PATTERN}"; then
+  echo ""
+  echo "ERROR: Commit message does not follow Conventional Commits format."
+  echo ""
+  echo "  Expected:  <type>[(<scope>)][!]: <description>"
+  echo "  Received:  $(head -1 "${COMMIT_MSG_FILE}")"
+  echo ""
+  echo "  Valid types: feat fix chore docs refactor test ci build perf revert security release"
+  echo ""
+  echo "  Example:   feat(gateway): add streaming support"
+  echo "             fix(packet): handle empty system prompt"
+  echo "             chore: bump pydantic to 2.7"
+  echo ""
+  echo "  To skip validation (machine commits only): GIT_COMMIT_MSG_SKIP=1 git commit ..."
+  echo ""
+  exit 1
+fi
+
+exit 0

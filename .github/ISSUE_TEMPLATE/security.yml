@@ -1,0 +1,73 @@
+name: "Security Vulnerability"
+description: "Report a security vulnerability. Read the banner below before filing."
+title: "[security] "
+labels:
+  - "type:security"
+  - "triage"
+  - "confidential"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > ⚠️ **SENSITIVE DISCLOSURE**
+        >
+        > If this issue contains exploit details, proof-of-concept code, or credentials,
+        > **do NOT file a public issue**. Instead, email **security@packetforge.dev** with
+        > the subject line `[SECURITY] <brief description>`. We will acknowledge within 48 h
+        > and coordinate a responsible disclosure timeline.
+        >
+        > Only use this public form for lower-sensitivity reports (e.g. missing security
+        > headers, dependency version alerts without active exploit) where public discussion
+        > is acceptable.
+
+  - type: input
+    id: title
+    attributes:
+      label: "Vulnerability title"
+      description: "Do NOT include exploit details or PoC code here."
+      placeholder: "Missing CSRF protection on /v1/chat/completions"
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: "Summary"
+      description: |
+        High-level description only. Do NOT include exploit details, PoC code, or
+        credentials. If the content is sensitive, email security@packetforge.dev instead.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: cvss
+    attributes:
+      label: "Severity (CVSS v3 qualitative)"
+      options:
+        - "None (0.0)"
+        - "Low (0.1 – 3.9)"
+        - "Medium (4.0 – 6.9)"
+        - "High (7.0 – 8.9)"
+        - "Critical (9.0 – 10.0)"
+        - "Unknown"
+    validations:
+      required: true
+
+  - type: textarea
+    id: affected_versions
+    attributes:
+      label: "Affected versions"
+      description: "Which versions are affected? Specify a range if known."
+      placeholder: "v0.1.0 – v0.3.2 (all versions without the auth guard)"
+
+  - type: dropdown
+    id: mitigation_status
+    attributes:
+      label: "Mitigation status"
+      options:
+        - "No mitigation available"
+        - "Workaround documented"
+        - "Patch in progress"
+        - "Patch ready, pending release"
+        - "Fixed in latest release"
+      default: 0

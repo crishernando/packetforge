@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# .githooks/prepare-commit-msg — auto-prepend issue number.
+#
+# When on a branch named <type>/<NNNN>-<slug>, automatically prepends
+# #<NNNN> to the commit message so every commit is cross-referenced
+# with its issue.
+#
+# Does NOT override messages that already start with # or contain
+# a Conventional Commits type prefix.
+
+set -euo pipefail
+
+COMMIT_MSG_FILE="$1"
+COMMIT_SOURCE="${2:-}"  # empty for regular commits, "merge"/"squash"/etc for others
+
+# Skip merge/squash/fixup commits
+if [[ "${COMMIT_SOURCE}" == "merge" || "${COMMIT_SOURCE}" == "squash" ]]; then
+  exit 0
+fi
+
+# Parse issue number from branch name: <type>/<NNNN>-<slug>
+BRANCH="$(git symbolic-ref --short HEAD 2>/dev/null || echo "")"
+ISSUE_NUM="$(echo "${BRANCH}" | grep -oP '(?<=/)(\d{4})(?=-)' || echo "")"
+
+if [[ -z "${ISSUE_NUM}" ]]; then
+  exit 0  # Not an issue branch
+fi
+
+# Strip leading zeros for the comment
+ISSUE_NUM_STRIPPED="${ISSUE_NUM##0}"
+CURRENT_MSG="$(cat "${COMMIT_MSG_FILE}")"
+FIRST_LINE="$(head -1 "${COMMIT_MSG_FILE}")"
+
+# Don't prepend if first line already references the issue or has a type prefix
+if echo "${FIRST_LINE}" | grep -qE "(#${ISSUE_NUM_STRIPPED}|^(feat|fix|chore|docs|refactor|test|ci|build|perf|revert|security|release))"; then
+  exit 0
+fi
+
+# Prepend: "feat(scope): " format — user still needs to write the type,
+# but we inject the issue ref as a trailing note
+printf '%s\n\nRefs: #%s\n' "${CURRENT_MSG}" "${ISSUE_NUM_STRIPPED}" > "${COMMIT_MSG_FILE}"
