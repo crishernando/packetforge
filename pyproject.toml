@@ -84,8 +84,10 @@ all = [
     "packetforge[gateway,provider,litellm,retrieval-haystack,retrieval-llamaindex,observability,auth-oidc,auth-mtls,dev]",
 ]
 
-[project.scripts]
-packetforge = "packetforge.cli:main"
+# [project.scripts] intentionally omitted: packetforge does not ship a
+# user-facing console entry-point. Internal callers invoke the CLI module
+# directly via `python -m packetforge ...`. See ADR/answers-log:
+# NO-CONSUMER-INTERFACE.
 
 [project.urls]
 Homepage = "https://example.com/packetforge"
