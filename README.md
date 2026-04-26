@@ -1,9 +1,5 @@
 # packetforge
 
-[![CI](https://example.com/packetforge/actions/workflows/ci.yml/badge.svg)](https://example.com/packetforge/actions)
-[![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue.svg)](pyproject.toml)
-
 **packetforge** is an Apache-2.0 Python project that unifies two complementary ideas into a
 single coherent codebase:
 
